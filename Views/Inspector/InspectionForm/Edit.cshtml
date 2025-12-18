@@ -1,0 +1,200 @@
+﻿@{
+    ViewBag.pTitle = "Inspector";
+    ViewBag.subTitle = "Inspection Form Management";
+    ViewBag.subTitleLink = "/inspector/inspection-form";
+    ViewBag.Title = "Edit";
+
+    ViewBag.cTitle = "Edit Inspection Form";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+
+
+@section styles {
+
+}
+
+<div class="row">
+    <form>
+        <!-- [ sample-page ] start -->
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5>@ViewBag.cTitle</h5>
+                            <span class="d-block m-t-5">Apa ya desc nya ....</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="mb-3 col-md-3">
+                                    <label class="form-label fw-semibold">Name</label>
+                                    <input type="text" class="form-control form-control-sm" id="inspectionName" placeholder="Type the inspection name here" value="Cleaning Service Inspection">
+                                </div>
+
+                                <div class="mb-3 col-md-3">
+                                    <label class="form-label fw-semibold">Published to Apps</label>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="publishedToApps" class="form-check-input" checked />
+                                        <label for="publishedToApps" class="form-check-label">Yes</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 col-md-3">
+                                    <label class="form-label fw-semibold">Is Maintenance Schedule Required</label>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="isRequired" class="form-check-input" checked />
+                                        <label for="isRequired" class="form-check-label">Yes</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 col-md-3">
+                                    <label class="form-label fw-semibold">Response Mandatory</label>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="responseMandatory" class="form-check-input" />
+                                        <label for="responseMandatory" class="form-check-label">Yes</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 row-gap-3">
+                            <div class="accordion" id="accordionPanelsStayOpenExample">
+                                <div class="accordion-item">
+                                    <div class="accordion-header" id="panelsStayOpen-headingOne">
+                                        <div class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                                            1. Kinerja Cleaner
+
+                                        </div>
+                                    </div>
+                                    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingOne">
+                                        <div class="accordion-body">
+                                            <div class="table-responsive">
+                                                <table id="simpletable" class="table nowrap">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="text-capitalize">No</th>
+                                                            <th class="text-capitalize">Question Text</th>
+                                                            <th class="text-capitalize">Model</th>
+                                                            <th class="text-capitalize">Has Photos</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>1</td>
+                                                            <td>Kerapihan dan kebersihan Foreman</td>
+                                                            <td>Choice</td>
+                                                            <td>
+                                                                <span class="badge bg-light-success text-md fw-semibold">
+                                                                    <i class="ti ti-check"></i>
+                                                                    Yes
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>2</td>
+                                                            <td>Kerapihan dan kebersihan Cleaner 1</td>
+                                                            <td>Choice</td>
+                                                            <td>
+                                                                <span class="badge bg-light-danger text-md fw-semibold">
+                                                                    <i class="ti ti-x"></i>
+                                                                    No
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>3</td>
+                                                            <td>Kerapihan dan kebersihan Cleaner 2</td>
+                                                            <td>Choice</td>
+                                                            <td>
+                                                                <span class="badge bg-light-danger text-md fw-semibold">
+                                                                    <i class="ti ti-x"></i>
+                                                                    No
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <div class="accordion-header" id="panelsStayOpen-headingTwo">
+                                        <div class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
+                                            2. Detail Inspeksi
+                                        </div>
+                                    </div>
+                                    <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingTwo">
+                                        <div class="accordion-body">
+                                            <div class="table-responsive">
+                                                <table id="simpletable" class="table nowrap">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="text-capitalize">No</th>
+                                                            <th class="text-capitalize">Question Text</th>
+                                                            <th class="text-capitalize">Model</th>
+                                                            <th class="text-capitalize">Has Photos</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>1</td>
+                                                            <td>Kerapihan dan kebersihan Foreman</td>
+                                                            <td>Choice</td>
+                                                            <td>
+                                                                <span class="badge bg-light-success text-md fw-semibold">
+                                                                    <i class="ti ti-check"></i>
+                                                                    Yes
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>2</td>
+                                                            <td>Kerapihan dan kebersihan Cleaner 1</td>
+                                                            <td>Text</td>
+                                                            <td>
+                                                                <span class="badge bg-light-success text-md fw-semibold">
+                                                                    <i class="ti ti-check"></i>
+                                                                    Yes
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>3</td>
+                                                            <td>Kerapihan dan kebersihan Cleaner 2</td>
+                                                            <td>Text</td>
+                                                            <td>
+                                                                <span class="badge bg-light-success text-md fw-semibold">
+                                                                    <i class="ti ti-check"></i>
+                                                                    Yes
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</div>
+
+
+@section scripts {
+
+}

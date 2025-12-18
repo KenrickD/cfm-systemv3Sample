@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CFMSystem</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(RunConfiguration)' == 'https' " />
+  <PropertyGroup Condition=" '$(RunConfiguration)' == 'http' " />
+  <PropertyGroup Condition=" '$(RunConfiguration)' == 'CFM System' " />
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Cors" Version="2.2.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="8.0.8" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Controllers\bakbakHelpdeskController.cs.bak" />
+    <None Remove="Services\" />
+    <None Remove="Models\View\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Views\AssetManagement\AssetGroupList\" />
+    <Folder Include="Views\AssetManagement\Exodus\" />
+    <Folder Include="Views\AssetManagement\ExodusPhotos\" />
+    <Folder Include="Views\AssetManagement\AssetStockTakingList\" />
+    <Folder Include="Views\AssetManagement\Settings\" />
+    <Folder Include="Views\AssetManagement\UnreservedLabelManagement\" />
+    <Folder Include="Views\AssetManagement\Report\" />
+    <Folder Include="Views\Contacts\Settings\ServiceProviderDepartment\" />
+    <Folder Include="Views\Helpdesk\Settings\MaterialType\" />
+    <Folder Include="Views\Helpdesk\Settings\CostApproverGroup\" />
+    <Folder Include="Views\PreventiveMaintenance\Settings\EmailDistribution\" />
+    <Folder Include="Views\PreventiveMaintenance\Settings\Category\" />
+    <Folder Include="Views\PreventiveMaintenance\Settings\ImportantChecklist\" />
+    <Folder Include="Views\PreventiveMaintenance\Settings\RelatedDocuments\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Services\HttpServicecs">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Services\HttpService.cs">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Remove="Views\Helpdesk\work-request-add.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\bakbakHelpdeskController.cs.bak" />
+  </ItemGroup>
+</Project>

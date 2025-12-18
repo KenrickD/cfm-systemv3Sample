@@ -1,0 +1,27 @@
+﻿<!-- [ breadcrumb ] start -->
+<div class="page-header">
+    <div class="page-block">
+        <div class="row align-items-center">
+            <div class="col-md-12">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="javascript: void(0)">@ViewBag.pTitle</a></li>
+                    @if (ViewBag.SubTitle != null)
+                    {
+                        <li class="breadcrumb-item"><a href="@ViewBag.subTitleLink">@ViewBag.subTitle</a></li>
+                    }
+                    @if (ViewBag.SubTitle2 != null)
+                    {
+                        <li class="breadcrumb-item"><a href="@ViewBag.subTitleLink2">@ViewBag.subTitle2</a></li>
+                    }
+                    <li class="breadcrumb-item" aria-current="page">@ViewBag.Title</li>
+                </ul>
+            </div>
+            <div class="col-md-12">
+                <div class="page-header-title">
+                    <h4 class="mb-0">@ViewBag.cTitle</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- [ breadcrumb ] end -->

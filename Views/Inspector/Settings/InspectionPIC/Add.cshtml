@@ -1,0 +1,73 @@
+﻿﻿@{
+    ViewBag.pTitle = "Inspector";
+    ViewBag.subTitle = "Settings";
+    ViewBag.subTitleLink = "/inspector/settings";
+    ViewBag.subTitle2 = "Inspection PIC";
+    ViewBag.subTitleLink2 = "/inspector/settings/inspection-pic";
+    ViewBag.Title = "Add";
+
+    ViewBag.cTitle = "Add Inspection PIC";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5>@ViewBag.cTitle</h5>
+                        <span class="d-block m-t-5">Department detail of ....</span>
+                    </div>
+                    <a href="/inspector/settings/inspection-pic/add" class="btn btn-light btn-sm" style="border-color: #DBE0E5;"
+                       data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                       data-bs-content="Add New PIC" data-bs-trigger="hover">
+                        <i class="ti ti-plus"></i>
+                        <span class="ml-1 text-sm">Add New PIC</span>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body d-flex">
+                <div class="col-md-12 row-gap-3">
+
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label class="form-label fw-semibold" for="picName">PIC Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" id="picName" placeholder="">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <a class="btn btn-primary btn-primary text-white align-items-center justify-between-center">
+                                <i class="ti ti-plus"></i>
+                                If needed, add a new employee
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="m-x-2 d-flex">
+                            <button class="btn btn-dark rounded-3">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#picName').select2({
+                theme: "bootstrap-5",
+                containerCssClass: "select2--small",
+                dropdownCssClass: "select2--small",
+                minimumInputLength: 3
+            });
+        });
+    </script>
+}

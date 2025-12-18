@@ -1,0 +1,110 @@
+﻿@{
+    ViewBag.pTitle = "Contacts";
+    ViewBag.subTitle = "Settings";
+    ViewBag.subTitleLink = "/contacts/settings";
+    ViewBag.subTitle2 = "Service Provider Department List";
+    ViewBag.subTitleLink2 = "/contacts/settings/service-provider-department";
+    ViewBag.Title = "Service Provider Department Detail";
+
+    ViewBag.cTitle = "Detail of Service Provider Department";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+
+@section styles {
+    <style>
+        .rotate-90 {
+            transform: rotate(90deg);
+            transition: transform 0.3s ease;
+        }
+
+        .table-bordered {
+            border-radius: 15px
+        }
+    </style>
+}
+<div class="row">
+    <div class="col-sm-12 col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5>Contact Detail</h5>
+                        <span class="d-block m-t-5">Department detail of ....</span>
+                    </div>
+                    <a href="/contacts/settings/company-department/edit/1" class="btn btn-light btn-sm" style="border-color: #DBE0E5;"
+                       data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                       data-bs-content="Edit this Department" data-bs-trigger="hover">
+                        <i class="ti ti-edit"></i>
+                        <span class="ml-1 text-sm">Edit</span>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <div class="col-md-6 row-gap-3">
+
+                    <div class="row align-items-center">
+                        <div class="mb-3 col-md-12">
+                            <label class="form-label fw-semibold">Department Name</label>
+                            <div>
+                                Dep 1
+                            </div>
+                        </div>
+
+                        <div class="mb-3 col-md-12">
+                            <label class="form-label fw-semibold">Department Code</label>
+                            <div>
+                                Dep 1
+                            </div>
+                        </div>
+
+                        <div class="mb-3 col-md-12">
+                            <label class="form-label fw-semibold">Description</label>
+                            <div>
+                                Dep 1
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#clickToExpandPopover').popover({
+                container: 'body',
+                placement: 'left',
+                content: 'Click to Expand',
+                trigger: 'hover'
+            });
+
+            $("[data-bs-toggle='collapse']").on("click", function () {
+                var target = $(this).data("bs-target");
+                var chevronIcon = $(this).find(".chevron-icon");
+
+                $(target).on('shown.bs.collapse', function () {
+                    chevronIcon.addClass("rotate-90");
+                });
+
+                $(target).on('hidden.bs.collapse', function () {
+                    chevronIcon.removeClass("rotate-90");
+                });
+
+                // Trigger the collapse manually to ensure the classes change
+                if ($(target).hasClass('show')) {
+                    $(target).collapse('hide');
+                    chevronIcon.removeClass("rotate-90");
+                } else {
+                    $(target).collapse('show');
+                    chevronIcon.addClass("rotate-90");
+                }
+            });
+        });
+    </script>
+}

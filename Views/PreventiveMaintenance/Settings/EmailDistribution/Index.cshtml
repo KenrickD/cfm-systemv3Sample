@@ -1,0 +1,75 @@
+﻿@{
+    ViewBag.pTitle = "Preventive Maintenance";
+    ViewBag.subTitle = "Settings";
+    ViewBag.subTitleLink = "/preventive-maintenance/settings";
+    ViewBag.Title = "Email Distribution";
+
+    ViewBag.cTitle = "Email Distribution List";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <span class="d-flex justify-content-between">
+                    <h5>@ViewBag.cTitle</h5>
+                </span>
+                <span class="d-block m-t-5">apa ya descriptionnya</span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="simpletable" class="table nowrap">
+                        <thead>
+                            <tr>
+                                <th class="text-capitalize" width="90%">Page Reference</th>
+                                <th class="text-capitalize" width="10%"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <a href="/preventive-maintenance/settings/email-distribution/1">HelpdeskBeforeTargetNotificationEmail</a>
+                                </td>
+                                <td>
+                                    <div class="grid gap-0 column-gap-2 d-flex flex-row">
+                                        <a class="btn btn-light btn-sm" href="/preventive-maintenance/settings/email-distribution/edit/1" role="button" data-bs-container="body"
+                                           data-bs-toggle="popover" data-bs-placement="top"
+                                           data-bs-content="Edit this Email Distributiony" data-bs-trigger="hover">
+                                            <i class="ti ti-edit-circle"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a href="/preventive-maintenance/settings/email-distribution/1">HelpdeskNotificationEmail</a>
+                                </td>
+                                <td>
+                                    <div class="grid gap-0 column-gap-2 d-flex flex-row">
+                                        <a class="btn btn-light btn-sm" href="/preventive-maintenance/settings/email-distribution/setup/1" role="button" data-bs-container="body"
+                                           data-bs-toggle="popover" data-bs-placement="top"
+                                           data-bs-content="Edit this Email Distribution" data-bs-trigger="hover">
+                                            Set Up
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+        });
+    </script>
+}

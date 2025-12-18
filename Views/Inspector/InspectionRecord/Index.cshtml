@@ -1,0 +1,247 @@
+﻿@{
+    ViewBag.pTitle = "Inspector";
+    ViewBag.Title = "Inspection Record Management";
+    ViewBag.cTitle = "Inspection Record Management";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+
+@section styles {
+    <link href="~/assets/css/plugins/animate.min.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="~/assets/css/uikit.css">
+
+    <style>
+        .modal-footer.no-divider {
+            border-top: none;
+        }
+
+        .modal-header.no-divider {
+            border-bottom: none;
+        }
+    </style>
+}
+
+<div class="row">
+    <!-- [ sample-page ] start -->
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>@ViewBag.cTitle</h5>
+                <p>This table shows all Job Codes with their codes, titles, requestors, and related details.</p>
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    <div class="grid gap-0 column-gap-2 d-flex flex-row" style="100%">
+                        <div class="input-group w-100" style="border-color: #DBE0E5;">
+                            <input placeholder="Search by entering keywords for Inspection Name..."
+                                   type="text" class="form-control">
+                            <button type="button" class="btn btn-light d-flex flex-row align-items-center" style="border-color: #DBE0E5;"
+                                    data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                                    data-bs-content="Search" data-bs-trigger="hover">
+                                <i class="ti ti-search"></i>
+                            </button>
+                            <a href="/inspector/inspection-form/add" class="btn btn-light d-flex flex-row align-items-center" style="border-color: #DBE0E5;"
+                               data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                               data-bs-content="Add New Inspection Form" data-bs-trigger="hover">
+                                <i class="ti ti-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="simpletable" class="table nowrap">
+                        <thead>
+                            <tr>
+                                <th class="text-capitalize">Status</th>
+                                <th class="text-capitalize">Inspection Record Name</th>
+                                <th class="text-capitalize">Issued By</th>
+                                <th class="text-capitalize">Inspected By</th>
+                                <th class="text-capitalize">Submission Date</th>
+                                <th class="text-capitalize">Location</th>
+                                <th class="text-capitalize"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="badge bg-light-info text-md fw-semibold">
+                                        Newly Issued
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="/inspector/inspection-record/1">Cleaning Service Inspection (20 Nov 2024 09:02 AM)</a>
+                                    <p>Scheduled on 29 Oct 2024 09:00 AM</p>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span>Stanley Cornelis Wijaya</span>
+                                        <span>On 20 Nov 2024 09:02 AM</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span>Stanley Cornelis Wijaya</span>
+                                        <span>On 20 Nov 2024 09:24 AM</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    20 Nov 2024 10:00 AM
+                                </td>
+                                <td>
+                                    <span>Central Petroleum Tower II</span>
+                                </td>
+                                <td>
+                                    <div class="grid gap-0 column-gap-2 d-flex flex-row">
+                                        <button data-pc-animate="blur" id="qrModalTrigger" type="button" class="btn btn-light btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#qrModal">
+                                            <i class="ti ti-qrcode"></i>
+                                        </button>
+                                        <a class="btn btn-light btn-sm" href="/inspector/inspection-form/edit/1" role="button" data-bs-container="body"
+                                           data-bs-toggle="popover" data-bs-placement="top"
+                                           data-bs-content="Edit this Inspection Form" data-bs-trigger="hover">
+                                            <i class="ti ti-edit-circle"></i>
+                                        </a>
+                                        <button data-pc-animate="blur" id="deleteModalTrigger" type="button" class="btn btn-light btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#deleteModal">
+                                            <i class="ti ti-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <span class="badge bg-success text-md fw-semibold">
+                                        Submitted
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="/inspector/inspection-record/1"> 	Cleaning Service Inspection (20 Nov 2024 09:02 AM)</a>
+                                    <p>Scheduled on 29 Oct 2024 09:00 AM</p>
+                                </td>
+                                <td class="d-flex flex-column">
+                                    <span>Stanley Cornelis Wijaya</span>
+                                    <span>On 20 Nov 2024 09:02 AM</span>
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                    -
+                                </td>
+                                <td>
+                                    <span>Central Petroleum Tower II</span>
+                                </td>
+                                <td>
+                                    <div class="grid gap-0 column-gap-2 d-flex flex-row">
+                                        <button data-pc-animate="blur" id="qrModalTrigger" type="button" class="btn btn-light btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#qrModal">
+                                            <i class="ti ti-qrcode"></i>
+                                        </button>
+                                        <a class="btn btn-light btn-sm" href="/inspector/inspection-form/edit/1" role="button" data-bs-container="body"
+                                           data-bs-toggle="popover" data-bs-placement="top"
+                                           data-bs-content="Edit this Inspection Form" data-bs-trigger="hover">
+                                            <i class="ti ti-edit-circle"></i>
+                                        </a>
+                                        <button data-pc-animate="blur" id="deleteModalTrigger" type="button" class="btn btn-light btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#deleteModal">
+                                            <i class="ti ti-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- [ sample-page ] end -->
+</div>
+
+<div class="modal fade modal-animate" id="deleteModal" tabindex="-1"
+     aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header no-divider">
+                <div class="d-flex flex-row align-items-center text-danger">
+                    <i class="ti ti-alert-octagon m-r-10" style="font-size: 20px"></i>
+                    <span class="text-lg fw-semibold">Warning</span>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <h5>You are about to delete a Inspection Form</h5>
+                <p>Are you sure you want to delete this Inspection Form? This action cannot be undone.</p>
+            </div>
+
+            <div class="modal-footer no-divider bg-gray-100">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+                        <button type="button" class="btn btn-outline-secondary rounded-3 w-100 d-flex justify-content-center align-items-center" data-bs-dismiss="modal">
+                            <i class="ti ti-x m-r-10"></i>
+                            Cancel
+                        </button>
+
+                        <button type="button" class="btn btn-danger rounded-3 w-100 d-flex justify-content-center align-items-center">
+                            <i class="ti ti-trash m-r-10"></i>
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#deleteModalTrigger').popover({
+                container: 'body',
+                placement: 'top',
+                content: 'Delete this Inspection Form',
+                trigger: 'hover'
+            });
+
+            $('#qrModalTrigger').popover({
+                container: 'body',
+                placement: 'top',
+                content: 'Get Issued View Lik',
+                trigger: 'hover'
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            var deleteModal = $('#deleteModal');
+
+            deleteModal.on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget);  // Button that triggered the modal
+                var recipient = button.data('pc-animate');  // Extract info from data-* attribute
+                var modalTitle = deleteModal.find('.modal-title');
+
+                modalTitle.text('Animate Modal: ' + recipient);
+                deleteModal.addClass('anim-' + recipient);
+
+                if (recipient == 'let-me-in' || recipient == 'make-way' || recipient == 'slip-from-top') {
+                    $('body').addClass('anim-' + recipient);
+                }
+            });
+
+            deleteModal.on('hidden.bs.modal', function () {
+                removeClassByPrefix(deleteModal, 'anim-');
+                removeClassByPrefix($('body'), 'anim-');
+            });
+
+            function removeClassByPrefix(node, prefix) {
+                node.removeClass(function (index, className) {
+                    return (className.match(new RegExp('\\b' + prefix + '\\S+', 'g')) || []).join(' ');
+                });
+            }
+        });
+    </script>
+
+}

@@ -1,0 +1,267 @@
+﻿using CFMSystem.Models;
+using CFMSystem.Models.View;
+using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Hosting; // Make sure to include this namespace for IWebHostEnvironment
+using System.Diagnostics;
+
+namespace CFMSystem.Controllers {
+    [Route("heldepskapalah")]
+    public class HelpDeskController : BaseController {
+        private readonly WorkRequest _workRequest;
+        private readonly IWebHostEnvironment _webHostEnvironment;
+
+        public HelpDeskController(WorkRequest workRequest, IWebHostEnvironment webHostEnvironment, IHttpContextAccessor httpContextAccessor)
+            : base(httpContextAccessor) // Pass IHttpContextAccessor to the BaseController
+        {
+            _workRequest = workRequest;
+            _webHostEnvironment = webHostEnvironment;
+        }
+
+        /*********** SEND WORK REQUEST BEGIN **********/
+        [HttpGet("send-work-request")]
+        public async Task<IActionResult> SendWorkRequest() {
+            return View("send-work-request/index");
+        }
+        /*********** SEND WORK REQUEST END **********/
+
+
+        /*********** WORK REQUEST BEGIN **********/
+        [HttpGet("work-requests-nih")]
+        public async Task<IActionResult> WorkRequestManagement() {
+            // Get the path to the JSON file
+            var propertyGroupPath = Path.Combine(_webHostEnvironment.WebRootPath, "dummy", "propertyGroup.json");
+            var wrStatusPath = Path.Combine(_webHostEnvironment.WebRootPath, "dummy", "wrStatus.json");
+
+            var requestBody = new WorkRequestBodyModel {
+                idClient = 6,
+                idActor = 2,
+                idEmployee = 178455,
+                idStatus = 0,
+                fromDate = "",
+                toDate = "",
+                filterWorkCategory = "",
+                filterLocation = "",
+                filterStatus = 0
+            };
+
+            List<PropertyGroupModel> propertyGroups;
+            using (var sr = new StreamReader(propertyGroupPath)) {
+                var jsonData = await sr.ReadToEndAsync();
+                propertyGroups = JsonConvert.DeserializeObject<List<PropertyGroupModel>>(jsonData);
+            }
+
+            List<WRStatusModel> status;
+            using (var sr = new StreamReader(wrStatusPath)) {
+                var jsonData = await sr.ReadToEndAsync();
+                status = JsonConvert.DeserializeObject<List<WRStatusModel>>(jsonData);
+            }
+
+            var actionResult = await _workRequest.WorkRequestList(requestBody);
+
+            // Populate the ViewModel
+            var viewModel = new WorkRequestViewModel {
+                PropertyGroups = propertyGroups,
+                Status = status,
+                WorkRequest = actionResult
+            };
+
+            return View("work-requests/index", viewModel);
+        }
+
+        [HttpGet("work-requests/{id}")]
+        public async Task<IActionResult> WorkRequestDetail(int id) {
+            //var workRequest = await GetWorkRequestByIdAsync(id);
+
+            //if (workRequest == null) {
+            //    return NotFound();
+            //}
+
+            //// Pass the work request data to the view
+            //return View(workRequest);
+
+            return View("work-requests/detail");
+        }
+
+        [HttpGet("work-requests/edit/{id}")]
+        public async Task<IActionResult> WorkRequesEdit(int id) {
+            //var workRequest = await GetWorkRequestByIdAsync(id);
+
+            //if (workRequest == null) {
+            //    return NotFound();
+            //}
+
+            //// Pass the work request data to the view
+            //return View(workRequest);
+
+            return View("work-requests/edit");
+        }
+
+        [HttpGet("work-requests/add")]
+        public IActionResult WorkRequestAdd() {
+            return View("work-requests/add");
+        }
+
+        /*********** WORK REQUEST END **********/
+
+
+        /*********** JOB CODE BEGIN **********/
+        [HttpGet("job-code")]
+        public IActionResult JobCode() {
+            return View("job-code/index");
+        }
+
+        [HttpGet("job-code/add")]
+        public IActionResult JobCodeAdd() {
+            return View("job-code/add");
+        }
+        /*********** JOB CODE END **********/
+
+
+
+        /*********** INVENTORY BEGIN **********/
+        [HttpGet("inventory")]
+        public IActionResult InventoryManagement() {
+            return View("inventory/index");
+        }
+
+        [HttpGet("inventory/edit/{id}")]
+        public async Task<IActionResult> InventoryEdit(int id) {
+
+            return View("inventory/edit");
+        }
+
+        [HttpGet("inventory/add")]
+        public async Task<IActionResult> InventoryAdd() {
+
+            return View("inventory/add");
+        }
+        /*********** INVENTORY END **********/
+
+        /*********** EXODUS BEGIN **********/
+        [HttpGet("exodus")]
+        public async Task<IActionResult> Exodus() {
+
+            return View("exodus/index");
+        }
+        /*********** EXODUS END **********/
+
+
+        /*********** REPORT BEGIN **********/
+
+        [HttpGet("report")]
+        public async Task<IActionResult> Report() {
+            return View("report/index");
+        }
+        /*********** REPORT END **********/
+
+        /*********** SETTINGS BEGIN **********/
+        [HttpGet("settings")]
+        public async Task<IActionResult> Settings() {
+            return View("settings/index");
+        }
+
+        [HttpGet("settings/work-category-list")]
+        public async Task<IActionResult> SettingsWorkCategory() {
+            return View("settings/work-category");
+        }
+
+        [HttpGet("settings/work-category-list/edit/{id}")]
+        public async Task<IActionResult> SettingsWorkCategoryEdit(int id) {
+            return View("settings/work-category-edit");
+        }
+
+        [HttpGet("settings/work-category-list/add")]
+        public async Task<IActionResult> SettingsWorkCategoryAdd() {
+            return View("settings/work-category-add");
+        }
+
+        [HttpGet("settings/other-category-list")]
+        public async Task<IActionResult> SettingsOtherCategory() {
+            return View("settings/other-category");
+        }
+
+        [HttpGet("settings/other-category-list/add")]
+        public async Task<IActionResult> SettingsOtherCategoryAdd() {
+            return View("settings/other-category-add");
+        }
+        [HttpGet("settings/other-category-list/edit/{id}")]
+        public async Task<IActionResult> SettingsOtherCategoryEdit(int id) {
+            return View("settings/other-category-edit");
+        }
+
+        [HttpGet("settings/other-category-2-list")]
+        public async Task<IActionResult> SettingsOtherCategory2() {
+            return View("settings/other-category-2");
+        }
+
+        [HttpGet("settings/other-category-2-list/add")]
+        public async Task<IActionResult> SettingsOtherCategoryAdd2() {
+            return View("settings/other-category-2-add");
+        }
+        [HttpGet("settings/other-category-2-list/edit/{id}")]
+        public async Task<IActionResult> SettingsOtherCategoryEdit2(int id) {
+            return View("settings/other-category-2-edit");
+        }
+
+        [HttpGet("settings/person-in-charge-list")]
+        public async Task<IActionResult> SettingsPersonInCharge() {
+            return View("settings/person-in-charge");
+        }
+
+        [HttpGet("settings/person-in-charge-list/add")]
+        public async Task<IActionResult> SettingsPersonInChargeAdd() {
+            return View("settings/person-in-charge-add");
+        }
+
+        [HttpGet("settings/person-in-charge-list/edit/${id}")]
+        public async Task<IActionResult> SettingsPersonInChargeEdit(int id) {
+            return View("settings/person-in-charge-edit");
+        }
+
+        [HttpGet("settings/important-checklist-list")]
+        public async Task<IActionResult> ImportantChecklist() {
+            return View("settings/important-checklist");
+        }
+
+        [HttpGet("settings/important-checklist-list/add")]
+        public async Task<IActionResult> ImportantChecklistAdd() {
+            return View("settings/important-checklist-add");
+        }
+
+        [HttpGet("settings/important-checklist-list/edit/{id}")]
+        public async Task<IActionResult> ImportantChecklistEdit(int id) {
+            return View("settings/important-checklist-edit");
+        }
+        /*********** SETTINGS END **********/
+
+
+        /*********** WORK CATEGORY RELATION BEGIN **********/
+        [HttpGet("work-category-relation")]
+        public async Task<IActionResult> WorkCategoryRelation() {
+            return View("work-category-relation/index");
+        }
+
+        [HttpGet("work-category-relation/add")]
+        public async Task<IActionResult> WorkCategoryRelationAdd() {
+            return View("work-category-relation/add");
+        }
+
+        [HttpGet("work-category-relation/{id}")]
+        public async Task<IActionResult> WorkCategoryRelationDetail(int id) {
+            return View("work-category-relation/edit");
+        }
+
+        [HttpGet("work-category-relation/edit/{id}")]
+        public async Task<IActionResult> WorkCategoryRelationEdit(int id) {
+            return View("work-category-relation/edit");
+        }
+
+        /*********** WORK CATEGORY RELATION END **********/
+    }
+}

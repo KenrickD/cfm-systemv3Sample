@@ -1,0 +1,135 @@
+﻿@{
+    ViewBag.Title = "Settings";
+    ViewBag.pTitle = "Helpdesk";
+    ViewBag.cTitle = "List of Settings";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+    <!-- data tables css -->
+    @* <link rel="stylesheet" href="~/assets/css/plugins/dataTables.bootstrap5.min.css"> *@
+}
+
+<div class="row">
+    <!-- [ sample-page ] start -->
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>@ViewBag.cTitle</h5>
+                <p>This table shows all work requests with their codes, titles, requestors, and related details.</p>
+            </div>
+            <div class="card-body">
+
+                <div class="row">
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/work-category-list">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-list text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                @* <h6 class="fw-bold">Work Category List</h6>
+                                <span class="mb-0">CLick to manage work categories.</span> *@
+                                <span class="fw-bold">Work Category List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/other-category-list">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-list text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Other Category List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/other-category-list-2">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-list text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Other Category 2 List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/person-in-charge-list">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-users text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Person in Charge List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/important-checklist-list">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-file-alert text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Important Checklist List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/related-document-label">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-file-certificate text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Related Document Label List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/priority-level-management">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-crown text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Priority Level Management</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/email-distribution">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-mail text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Email Distribution List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/job-code-group">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-file-code text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Job Code Group List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/material-type">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-brand-codesandbox text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Material Type List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/helpdesk/settings/cost-approver-group">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-report-money text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Cost Approver Group List</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <!-- [ sample-page ] end -->
+</div>
+
+@section scripts {
+
+}

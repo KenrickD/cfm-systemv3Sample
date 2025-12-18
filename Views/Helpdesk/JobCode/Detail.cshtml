@@ -1,0 +1,186 @@
+﻿﻿@{
+    ViewBag.Title = "Job Code Management";
+    ViewBag.pTitle = "Helpdesk";
+    ViewBag.cTitle = "Detail Job Code";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+    @* <link rel="stylesheet" href="~/assets/css/plugins/datepicker-bs5.min.css">
+    <link rel="stylesheet" href="~/assets/css/uikit.css"> *@
+}
+
+<div class="row">
+    <form>
+        <!-- [ sample-page ] start -->
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <span class="d-flex justify-content-between">
+                        <h5>Job Code Detail</h5>
+                    </span>
+                    <span class="d-block m-t-5">apa ya descriptionnya</span>
+                </div>
+
+                <div class="card-body d-flex justify-content-center align-items-center flex-column">
+                    <div class="col-md-6 row-gap-3">
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label fw-semibold" for="material">Name</label>
+                                <p>Overtime Manpower</p>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label fw-semibold" for="quantity">Group</label>
+                                <p>Electrical</p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3">
+                                <label for="description" class="form-label fw-semibold">Description</label>
+                                <p>
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis malesuada hendrerit semper. Nulla facilisi. Vestibulum in dolor venenatis.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <div>
+                                    <label for="laborMaterial" class="form-label fw-semibold">Labor/Material</label>
+                                    <p>
+                                        Labor
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="mb-3 col-md-4">
+                                <label for="unitPrice" class="form-label fw-semibold">Unit Price</label>
+                                <p>
+                                    IDR 413,888.00
+                                </p>
+                            </div>
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="measurementUnit">Measurement Unit</label>
+                                <p>JAM</p>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Estimation Time</label>
+                                <p>
+                                    2 days 8 hours 1 minute
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="measurementUnit">Minimum Stock</label>
+                                <p>No Minimum Stock</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="d-flex justify-content-between">
+                        <h5>Change History</h5>
+                    </span>
+                    <span class="d-block m-t-5">apa ya descriptionnya</span>
+                </div>
+
+                <div class="card-body d-flex justify-content-center align-items-center flex-column">
+                    <div class="col-md-6 row-gap-3">
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label fw-semibold" for="material">Name</label>
+                                <p>Overtime Manpower</p>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label fw-semibold" for="quantity">Group</label>
+                                <p>Electrical</p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3">
+                                <label for="description" class="form-label fw-semibold">Description</label>
+                                <p>
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis malesuada hendrerit semper. Nulla facilisi. Vestibulum in dolor venenatis.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <div>
+                                    <label for="laborMaterial" class="form-label fw-semibold">Labor/Material</label>
+                                    <p>
+                                        Labor
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-group">
+                            <div class="mb-3 col-md-4">
+                                <label for="unitPrice" class="form-label fw-semibold">Unit Price</label>
+                                <p>
+                                    IDR 413,888.00
+                                </p>
+                            </div>
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="measurementUnit">Measurement Unit</label>
+                                <p>JAM</p>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Estimation Time</label>
+                                <p>
+                                    2 days 8 hours 1 minute
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="measurementUnit">Minimum Stock</label>
+                                <p>No Minimum Stock</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            function toggleMaterialTypeSection() {
+                const selectedValue = $('input[name="radio-stacked"]:checked').val();
+
+                console.log(selectedValue + " selected")
+
+                if (selectedValue === 'labor-material' || selectedValue === 'material') {
+                    $('#materialTypeSection').show();
+                } else {
+                    $('#materialTypeSection').hide();
+                }
+            }
+
+            // Add event listener to the radio buttons
+            $('input[name="radio-stacked"]').on('change', toggleMaterialTypeSection);
+        });
+    </script>
+}

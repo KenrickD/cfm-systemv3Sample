@@ -1,0 +1,85 @@
+﻿﻿@{
+    ViewBag.Title = "Inventory Transaction Management";
+    ViewBag.pTitle = "Helpdesk";
+    ViewBag.cTitle = "Edit Inventory Transaction";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+    <link rel="stylesheet" href="~/assets/css/plugins/datepicker-bs5.min.css">
+    <link rel="stylesheet" href="~/assets/css/uikit.css">
+}
+
+<div class="row">
+    <form>
+        <!-- [ sample-page ] start -->
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <span class="d-flex justify-content-between">
+                        <h5>Inventory Transaction Detail</h5>
+                    </span>
+                    <span class="d-block m-t-5">apa ya descriptionnya</span>
+                </div>
+
+                <div class="card-body d-flex justify-content-center align-items-center flex-column">
+                    <div class="col-md-6 row-gap-3">
+                        <div class="row align-items-center">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label fw-semibold" for="stockMovement">Stock Movement</label>
+                                <select class="form-select form-select-sm" id="stockMovement">
+                                    <option value="Increase">Stock Increase</option>
+                                    <option value="Return">Stock Return</option>
+                                    <option value="Usage">Stock Usage</option>
+                                </select>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label fw-semibold" for="transactionDate">Transaction Date</label>
+                                <input type="text" class="form-control form-control-sm" id="transactionDate" placeholder="Transaction date">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-8">
+                                <label class="form-label fw-semibold" for="material">Material</label>
+                                <input type="text" class="form-control form-control-sm" id="material" placeholder="Material">
+                            </div>
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="quantity">Quantity</label>
+                                <input type="text" class="form-control form-control-sm" id="quantity" placeholder="Quantity">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="mb-3">
+                                <label for="description" class="form-label fw-semibold">Description</label>
+                                <textarea class="form-control" id="description" placeholder="Description" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="m-x-2 d-flex flex-row-reverse">
+                                <button class="btn btn-dark rounded-3">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+
+@section scripts {
+    <script src="~/assets/js/plugins/datepicker-full.min.js"></script>
+    <script src="~/assets/js/pages/ac-datepicker.js"></script>
+    <script>
+        // $('#select-location, #select-floor, #select-room, #select-requestor, #select-request-method').select2({});
+        $(document).ready(function () {
+            const transactionDate = new Datepicker($('#transactionDate')[0], {
+                buttonClass: 'btn',
+                autohide: true
+            });
+        });
+    </script>
+}

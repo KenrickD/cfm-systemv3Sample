@@ -1,0 +1,85 @@
+﻿{
+    "groups": [
+        {
+            "value": 25718,
+            "text": "Air Freshener and Toiletries"
+        },
+        {
+            "value": 25719,
+            "text": "Arsitektur"
+        },
+        {
+            "value": 68565,
+            "text": "ATK"
+        },
+        {
+            "value": 25720,
+            "text": "Audio Visual Equipment"
+        },
+        {
+            "value": 25724,
+            "text": "Elektrikal"
+        },
+        {
+            "value": 25725,
+            "text": "Fire and Alarm System"
+        },
+        {
+            "value": 78409,
+            "text": "Jasa"
+        },
+        {
+            "value": 25728,
+            "text": "Lain-lain"
+        },
+        {
+            "value": 78417,
+            "text": "Lift"
+        },
+        {
+            "value": 25729,
+            "text": "Mekanikal"
+        },
+        {
+            "value": 78405,
+            "text": "Peralatan Akses Kontrol"
+        },
+        {
+            "value": 78404,
+            "text": "Peralatan CCTV"
+        },
+        {
+            "value": 78407,
+            "text": "Peralatan Instalasi"
+        },
+        {
+            "value": 78408,
+            "text": "Peralatan Jaringan"
+        },
+        {
+            "value": 78406,
+            "text": "Peralatan Security Alarm"
+        },
+        {
+            "value": 25731,
+            "text": "Plumbing"
+        },
+        {
+            "value": 25734,
+            "text": "Security System"
+        },
+        {
+            "value": 25735,
+            "text": "Sipil"
+        },
+        {
+            "value": 25736,
+            "text": "Tata Udara"
+        },
+        {
+            "value": 25738,
+            "text": "Water System"
+        }
+    ],
+    "showDeletedData": true
+}

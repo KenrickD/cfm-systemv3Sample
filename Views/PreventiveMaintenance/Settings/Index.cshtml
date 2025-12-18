@@ -1,0 +1,78 @@
+﻿@{
+    ViewBag.Title = "Settings";
+    ViewBag.pTitle = "Preventive Maintenance";
+    ViewBag.cTitle = "List of Settings";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+    <!-- data tables css -->
+    @* <link rel="stylesheet" href="~/assets/css/plugins/dataTables.bootstrap5.min.css"> *@
+}
+
+<div class="row">
+    <!-- [ sample-page ] start -->
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>@ViewBag.cTitle</h5>
+                <p>This table shows all work requests with their codes, titles, requestors, and related details.</p>
+            </div>
+            <div class="card-body">
+
+                <div class="row">
+
+                    <a class="col-md-4 mb-4 text-dark" href="/preventive-maintenance/settings/work-category">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-list text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Preventive Maintenace Work Category List </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/preventive-maintenance/settings/category">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-list text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Preventive Maintenance Category List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/preventive-maintenance/settings/important-checklist">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-file-alert text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Preventive Maintenance Important Checklist List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/preventive-maintenance/settings/related-documents">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-file-certificate text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Preventive Maintenace Related Document List</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/preventive-maintenance/settings/email-distribution">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-mail text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Email Distribution List</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- [ sample-page ] end -->
+</div>
+
+@section scripts {
+
+}

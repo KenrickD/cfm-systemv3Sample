@@ -1,0 +1,104 @@
+﻿@{
+    ViewBag.pTitle = "Preventive Maintenance";
+    ViewBag.subTitle = "Settings";
+    ViewBag.subTitleLink = "/preventive-maintenance/settings";
+    // ViewBag.subTitle2 = "Work Category List";
+    // ViewBag.subTitleLink2 = "/preventive-maintenance/settings/work-category";
+    ViewBag.Title = "Category";
+
+    ViewBag.cTitle = "Category List";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5>@ViewBag.cTitle</h5>
+                        <span class="d-block m-t-5">Department detail of ....</span>
+                    </div>
+                    <a href="/preventive-maintenance/settings/category/add" class="btn btn-light btn-sm" style="border-color: #DBE0E5;"
+                       data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                       data-bs-content="Add new Category" data-bs-trigger="hover">
+                        <i class="ti ti-plus"></i>
+                        <span class="ml-1 text-sm">Add</span>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="simpletable" class="table nowrap">
+                        <thead>
+                            <tr>
+                                <th class="text-capitalize" width="90%">Description</th>
+                                <th class="text-capitalize" width="10%"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <a href="/preventive-maintenance/settings/category/1">Access Control</a>
+                                </td>
+                                <td>
+                                    <div class="grid gap-0 column-gap-2 d-flex flex-row">
+                                        <a class="btn btn-light btn-sm" href="/preventive-maintenance/settings/category/edit/1" role="button" data-bs-container="body"
+                                           data-bs-toggle="popover" data-bs-placement="top"
+                                           data-bs-content="Edit this Work Category" data-bs-trigger="hover">
+                                            <i class="ti ti-edit-circle"></i>
+                                        </a>
+                                        <a class="btn btn-light btn-sm" href="#" role="button" data-bs-container="body"
+                                           data-bs-toggle="popover" data-bs-placement="top"
+                                           data-bs-content="Delete this Work Category" data-bs-trigger="hover">
+                                            <i class="ti ti-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // $('#clickToExpandPopover1, #clickToExpandPopover2, #clickToExpandPopover3').popover({
+            //     container: 'body',
+            //     placement: 'left',
+            //     content: 'Click to Expand',
+            //     trigger: 'hover'
+            // });
+
+            // $("[data-bs-toggle='collapse']").on("click", function () {
+            //     var target = $(this).data("bs-target");
+            //     var chevronIcon = $(this).find(".chevron-icon");
+
+            //     $(target).on('shown.bs.collapse', function () {
+            //         chevronIcon.addClass("rotate-90");
+            //     });
+
+            //     $(target).on('hidden.bs.collapse', function () {
+            //         chevronIcon.removeClass("rotate-90");
+            //     });
+
+            //     Trigger the collapse manually to ensure the classes change
+            //     if ($(target).hasClass('show')) {
+            //         $(target).collapse('hide');
+            //         chevronIcon.removeClass("rotate-90");
+            //     } else {
+            //         $(target).collapse('show');
+            //         chevronIcon.addClass("rotate-90");
+            //     }
+            // });
+        });
+    </script>
+}

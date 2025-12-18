@@ -1,0 +1,243 @@
+﻿@functions {
+    string IsParentActive(string urlSegment) {
+        return Url.ActionContext.HttpContext.Request.Path.StartsWithSegments(urlSegment) ? "active pc-trigger" : "";
+    }
+
+    string IsChildActive(string urlSegment) {
+        return Url.ActionContext.HttpContext.Request.Path.StartsWithSegments(urlSegment) ? "active" : "";
+    }
+}
+
+<li class="pc-item pc-hasmenu @IsParentActive("/helpdesk")">
+    <a href="#!" class="pc-link">
+        <span class="pc-micon">
+            <i class="ti ti-ticket"></i>
+        </span>
+        <span class="pc-mtext">Helpdesk</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    </a>
+    <ul class="pc-submenu">
+        <li class="pc-item @IsChildActive("/helpdesk/send-work-request")">
+            <a class="pc-link" href="/helpdesk/send-work-request">Send Work Request</a>
+        </li>
+        <li class="pc-item @IsChildActive("/helpdesk/work-requests")">
+            <a class="pc-link" href="/helpdesk/work-requests">Work Request Management</a>
+        </li>
+        <li class="pc-item  @IsChildActive("/helpdesk/job-code")">
+            <a class="pc-link" href="/helpdesk/job-code">Job Code Management</a>
+        </li>
+        <li class="pc-item @IsChildActive("/helpdesk/inventory")">
+            <a class="pc-link" href="/helpdesk/inventory">Inventory Management</a>
+        </li>
+        <li class="pc-item @IsChildActive("/helpdesk/exodus")">
+            <a class="pc-link" href="/helpdesk/exodus">Exodus</a>
+        </li>
+        <li class="pc-item @IsChildActive("/helpdesk/report")">
+            <a class="pc-link" href="/helpdesk/report">Report</a>
+        </li>
+        <li class="pc-item @IsChildActive("/helpdesk/settings")">
+            <a class="pc-link" href="/helpdesk/settings">Settings</a>
+        </li>
+        <li class="pc-item @IsChildActive("/helpdesk/work-category-relation")">
+            <a class="pc-link" href="/helpdesk/work-category-relation">Work Category Relation List</a>
+        </li>
+    </ul>
+</li>
+
+<li class="pc-item pc-hasmenu @IsParentActive("/contacts")">
+    <a href="#!" class="pc-link">
+        <span class="pc-micon">
+            <i class="ti ti-notebook"></i>
+        </span>
+        <span class="pc-mtext">Contacts</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    </a>
+    <ul class="pc-submenu">
+        <li class="pc-item @IsChildActive("/contacts/company")">
+            <a class="pc-link" href="/contacts/company">Company Contact List</a>
+        </li>
+        <li class="pc-item @IsChildActive("/contacts/service-provider")">
+            <a class="pc-link" href="/contacts/service-provider">Service Provider Contact List</a>
+        </li>
+        <li class="pc-item  @IsChildActive("/contacts/cross-company")">
+            <a class="pc-link" href="/contacts/cross-company">Cross-Company Contact List</a>
+        </li>
+        <li class="pc-item @IsChildActive("/contacts/exodus")">
+            <a class="pc-link" href="/contacts/exodus">Exodus</a>
+        </li>
+        <li class="pc-item @IsChildActive("/contacts/settings")">
+            <a class="pc-link" href="/contacts/settings">Settings</a>
+        </li>
+    </ul>
+</li>
+
+<li class="pc-item pc-hasmenu @IsParentActive("/property-portfolio")">
+    <a href="#!" class="pc-link">
+        <span class="pc-micon">
+            <i class="ti ti-building-skyscraper"></i>
+        </span>
+        <span class="pc-mtext">Property Portfolio</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    </a>
+    <ul class="pc-submenu">
+        <li class="pc-item @IsChildActive("/property-portfolio/buildings")">
+            <a class="pc-link" href="/property-portfolio/buildings">Building List</a>
+        </li>
+        <li class="pc-item @IsChildActive("/property-portfolio/properties")">
+            <a class="pc-link" href="/property-portfolio/properties">Property List</a>
+        </li>
+        <li class="pc-item  @IsChildActive("/property-portfolio/exodus")">
+            <a class="pc-link" href="/property-portfolio/exodus">Exodus</a>
+        </li>
+        <li class="pc-item @IsChildActive("/property-portfolio/exodus-rooom-zone")">
+            <a class="pc-link" href="/property-portfolio/exodus-room-zone">Exodus Room Zone</a>
+        </li>
+        <li class="pc-item @IsChildActive("/property-portfolio/report")">
+            <a class="pc-link" href="/property-portfolio/report">Report</a>
+        </li>
+        <li class="pc-item @IsChildActive("/property-portfolio/settings")">
+            <a class="pc-link" href="/property-portfolio/settings">Settings</a>
+        </li>
+    </ul>
+</li>
+
+<li class="pc-item pc-hasmenu @IsParentActive("/preventive-maintenance")">
+    <a href="#!" class="pc-link">
+        <span class="pc-micon">
+            <i class="ti ti-calendar-time"></i>
+        </span>
+        <span class="pc-mtext">Preventive Maintenance</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    </a>
+    <ul class="pc-submenu">
+        <li class="pc-item @IsChildActive("/preventive-maintenance/buildings")">
+            <a class="pc-link" href="/preventive-maintenance/maintenance-management">Maintenance Management</a>
+        </li>
+        <li class="pc-item  @IsChildActive("/preventive-maintenance/exodus")">
+            <a class="pc-link" href="/preventive-maintenance/exodus">Exodus</a>
+        </li>
+        <li class="pc-item @IsChildActive("/preventive-maintenance/wizard")">
+            <a class="pc-link" href="/preventive-maintenance/wizard">Wizard</a>
+        </li>
+        <li class="pc-item @IsChildActive("/preventive-maintenance/report")">
+            <a class="pc-link" href="/preventive-maintenance/report">Report</a>
+        </li>
+        <li class="pc-item @IsChildActive("/preventive-maintenance/settings")">
+            <a class="pc-link" href="/preventive-maintenance/settings">Settings</a>
+        </li>
+        <li class="pc-item @IsChildActive("/preventive-maintenance/ppm-doc-download")">
+            <a class="pc-link" href="/preventive-maintenance/ppm-doc-download">PPM Doc Download</a>
+        </li>
+    </ul>
+</li>
+
+<li class="pc-item pc-hasmenu @IsParentActive("/supply-chain")">
+    <a href="#!" class="pc-link">
+        <span class="pc-micon">
+            <i class="ti ti-link"></i>
+        </span>
+        <span class="pc-mtext">Supply Chain</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    </a>
+    <ul class="pc-submenu">
+        <li class="pc-item @IsChildActive("/supply-chain/buildings")">
+            <a class="pc-link" href="/supply-chain/service-provider">Service Provider List</a>
+        </li>
+        <li class="pc-item @IsChildActive("/supply-chain/report")">
+            <a class="pc-link" href="/supply-chain/report">Report</a>
+        </li>
+        <li class="pc-item @IsChildActive("/supply-chain/settings")">
+            <a class="pc-link" href="/supply-chain/settings">Settings</a>
+        </li>
+    </ul>
+</li>
+
+<li class="pc-item pc-hasmenu @IsParentActive("/budget-expense")">
+    <a href="#!" class="pc-link">
+        <span class="pc-micon">
+            <i class="ti ti-wallet"></i>
+        </span>
+        <span class="pc-mtext">Budget & Expense</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    </a>
+    <ul class="pc-submenu">
+        <li class="pc-item @IsChildActive("/budget-expense/budget")">
+            <a class="pc-link" href="/budget-expense/budget">Budget Management</a>
+        </li>
+        <li class="pc-item @IsChildActive("/budget-expense/expense")">
+            <a class="pc-link" href="/budget-expense/expense">Expense Management</a>
+        </li>
+        <li class="pc-item @IsChildActive("/budget-expense/cost-center")">
+            <a class="pc-link" href="/budget-expense/cost-center">Cost Center List</a>
+        </li>
+        <li class="pc-item @IsChildActive("/budget-expense/cost-allocation")">
+            <a class="pc-link" href="/budget-expense/cost-allocation">Cost Allocation Management</a>
+        </li>
+        <li class="pc-item @IsChildActive("/budget-expense/report")">
+            <a class="pc-link" href="/budget-expense/report">Report</a>
+        </li>
+        <li class="pc-item @IsChildActive("/budget-expense/settings")">
+            <a class="pc-link" href="/budget-expense/settings">Settings</a>
+        </li>
+    </ul>
+</li>
+
+<li class="pc-item pc-hasmenu @IsParentActive("/asset-management")">
+    <a href="#!" class="pc-link">
+        <span class="pc-micon">
+            <i class="ti ti-barcode"></i>
+        </span>
+        <span class="pc-mtext">Asset Management</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    </a>
+    <ul class="pc-submenu">
+        <li class="pc-item @IsChildActive("/asset-management/assets")">
+            <a class="pc-link" href="/asset-management/assets">Asset List</a>
+        </li>
+        <li class="pc-item @IsChildActive("/asset-management/asset-groups")">
+            <a class="pc-link" href="/asset-management/asset-groups">Asset Group List</a>
+        </li>
+        <li class="pc-item @IsChildActive("/asset-management/report")">
+            <a class="pc-link" href="/asset-management/report">Report</a>
+        </li>
+        <li class="pc-item @IsChildActive("/asset-management/exodus-photos")">
+            <a class="pc-link" href="/asset-management/exodus-photos">Exodus Photos</a>
+        </li>
+        <li class="pc-item @IsChildActive("/asset-management/exodus")">
+            <a class="pc-link" href="/asset-management/">Exodus</a>
+        </li>
+        <li class="pc-item @IsChildActive("/asset-management/unreserved-label")">
+            <a class="pc-link" href="asset-management/unreserved-label">Unreserved Label Management</a>
+        </li>
+        <li class="pc-item @IsChildActive("/asset-management/stock-taking")">
+            <a class="pc-link" href="/asset-management/stock-taking">Asset Stock Taking List</a>
+        </li>
+        <li class="pc-item @IsChildActive("/asset-management/settings")">
+            <a class="pc-link" href="/asset-management/settings">Settings</a>
+        </li>
+    </ul>
+</li>
+
+<li class="pc-item pc-hasmenu @IsParentActive("/inspector")">
+    <a href="#!" class="pc-link">
+        <span class="pc-micon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-zoom-scan">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M4 8v-2a2 2 0 0 1 2 -2h2" />
+                <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+                <path d="M16 20h2a2 2 0 0 0 2 -2v-2" />
+                <path d="M8 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                <path d="M16 16l-2.5 -2.5" />
+            </svg>
+        </span>
+        <span class="pc-mtext">Inspector</span><span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    </a>
+    <ul class="pc-submenu">
+        <li class="pc-item @IsChildActive("/inspector/inspection-form")">
+            <a class="pc-link" href="/inspector/inspection-form">Inspection Form Management</a>
+        </li>
+        <li class="pc-item @IsChildActive("/inspector/asset-groups")">
+            <a class="pc-link" href="/inspector/inspection-record">Inspection Record Management</a>
+        </li>
+        <li class="pc-item @IsChildActive("/inspector/exodus")">
+            <a class="pc-link" href="/inspector/exodus">Exodus</a>
+        </li>
+        <li class="pc-item @IsChildActive("/inspector/settings")">
+            <a class="pc-link" href="/inspector/settings">Settings</a>
+        </li>
+    </ul>
+</li>

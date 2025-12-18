@@ -1,0 +1,186 @@
+﻿﻿@{
+    ViewBag.Title = "Add Cost Approver Group";
+    ViewBag.pTitle = "Helpdesk";
+    ViewBag.cTitle = "Add Cost Approver Group";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+
+<div class="row">
+    <form>
+        <!-- [ sample-page ] start -->
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <span class="d-flex justify-content-between">
+                        <h5>Cost Approver Group Detail</h5>
+                    </span>
+                    <span class="d-block m-t-5">apa ya descriptionnya</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label fw-semibold" for="name">Group Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-sm" id="name" placeholder="Cost Approver Group Name">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label for="description" class="form-label fw-semibold">Description</label>
+                                    <textarea class="form-control" id="description" placeholder="Description" rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div class="row form-group col-md-12">
+                                <label for="unitPrice" class="form-label fw-semibold">Range Value <span class="text-danger">*</span></label>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <select class="form-select form-select-sm" id="currency">
+                                            <option value="IDR">IDR</option>
+                                            <option value="USD">USD</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <input type="text" class="form-control form-control-sm" id="unitPrice" placeholder="0">
+                                    </div>
+                                    <div class="col-sm-1 text-center">
+                                        &mdash;
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <input type="text" class="form-control form-control-sm" id="unitPrice" placeholder="0">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <div class="mb-3 d-flex align-items-center justify-content-between">
+                                        <label for="unitPrice" class="form-label fw-semibold">Approver <span class="text-danger">*</span></label>
+
+                                        <div class="d-flex flex-row gap-2">
+                                            <a href="#!" class="btn btn-sm btn-light rounded-3 text-sm" data-bs-toggle="offcanvas"
+                                               data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+                                                <i class="ti ti-plus"></i>
+                                                Add Approver
+                                            </a>
+                                            <div class="offcanvas offcanvas-end w-25" tabindex="-1" id="offcanvasRight"
+                                                 aria-labelledby="offcanvasRightLabel">
+                                                <div class="offcanvas-header">
+                                                    <h5 id="offcanvasRightLabel">Add Approver</h5>
+                                                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                                            aria-label="Close"></button>
+                                                </div>
+
+                                                <div class="offcanvas-body">
+                                                    <form id="emailForm">
+                                                        <div class="col-sm-12 mb-3">
+                                                            <label class="form-label fw-semibold" for="emailInput">Approver Name <span class="text-danger">*</span></label>
+                                                            <div class="col-sm-12 mb-3">
+                                                                <select class="js-example-basic-multiple form-control form-control-sm" name="states[]" multiple="multiple">
+                                                                    <option value="opt1">Opt 1</option>
+                                                                    <option value="opt2">Opt 2</option>
+                                                                    <option value="opt3">Opt 3</option>
+                                                                </select>
+                                                            </div>
+
+                                                        </div>
+
+                                                        
+                                                        <div class="mb-3">
+                                                            <div class="m-x-2 d-flex flex-row-reverse">
+                                                                <button class="btn btn-dark rounded-3" type="submit">Save Email</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table id="approverListTable" class="table nowrap">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text-capitalize" width="90%">Name</th>
+                                                    <th class="text-capitalize" width="10%"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tableApproverEmail">
+                                                <!-- Placeholder row for empty data -->
+                                                <tr class="no-data-row"><td colspan="2" class="text-center text-gray-300">No data to show</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="row">
+                                <div class="mb-3 col-md-12" style="overflow: auto;">
+                                    <label class="form-label font-weight-bold">Coverage Property <span class="text-danger">*</span></label>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" value="" id="">
+                                        <label class="form-check-label text-sm" for="checkbox0">
+                                            Select All Properties
+                                        </label>
+                                    </div>
+                                    <div class="row col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" value="" id="checkbox1">
+                                                <label class="form-check-label text-sm" for="checkbox1">
+                                                    Option 1
+                                                </label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" value="" id="checkbox2">
+                                                <label class="form-check-label text-sm" for="checkbox2">
+                                                    Option 2
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" value="" id="option3">
+                                                <label class="form-check-label text-sm" for="option3">
+                                                    Option 3
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="m-x-2 d-flex gap-2">
+                            <button class="btn btn-dark rounded-3">Save</button>
+                            <button class="btn btn-light rounded-3">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('.js-example-basic-multiple').select2();
+        });
+    </script>
+    <script>
+        const approverList = [];
+    </script>
+}

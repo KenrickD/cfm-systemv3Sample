@@ -1,0 +1,60 @@
+﻿@{
+    ViewBag.Title = "Report";
+    ViewBag.pTitle = "Preventive Maintenance";
+    ViewBag.cTitle = "List of Report";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+    <!-- data tables css -->
+    @* <link rel="stylesheet" href="~/assets/css/plugins/dataTables.bootstrap5.min.css"> *@
+}
+
+<div class="row">
+    <!-- [ sample-page ] start -->
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>@ViewBag.cTitle</h5>
+                <p>This table shows all work requests with their codes, titles, requestors, and related details.</p>
+            </div>
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table id="simpletable" class="table nowrap table-hover m-x-0">
+                        <thead>
+                            <tr>
+                                <th class="text-capitalize">Report Name</th>
+                                <th class="text-capitalize">Detail</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <a href="/preventive-maintentance/report/1">FI Summary Comparison Report</a>
+                                </td>
+                                <td>
+                                    CFM System FI Summary Report, showing Comparison Nilai lalu and Nilai akhir (REMS Project)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a href="/preventive-maintentance/report/1">Inspection Summary Report</a>
+                                </td>
+                                <td>
+                                    CFM System Inspection Summary Report, showing details of asset maintenance
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- [ sample-page ] end -->
+</div>
+
+@section scripts {
+
+}

@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.pTitle = "Preventive Maintenance";
+    ViewBag.subTitle = "Settings";
+    ViewBag.subTitleLink = "/preventive-maintenance/settings";
+    ViewBag.subTitle2 = "Related Documents";
+    ViewBag.subTitleLink2 = "/preventive-maintenance/settings/related-documents";
+    ViewBag.Title = "Edit";
+
+    ViewBag.cTitle = "Edit Related Document";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+
+<div class="row">
+    <form>
+        <!-- [ sample-page ] start -->
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5>@ViewBag.cTitle</h5>
+                            <span class="d-block m-t-5">Apa ya desc nya ....</span>
+                        </div>
+                        <a href="/preventive-maintenance/settings/related-documents/edit/1" class="btn btn-light btn-sm" style="border-color: #DBE0E5;"
+                           data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                           data-bs-content="Edit this Related Document" data-bs-trigger="hover">
+                            <i class="ti ti-edit-circle"></i>
+                            <span class="ml-1 text-sm">Edit</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-body d-flex">
+                    <div class="col-md-12 row-gap-3">
+                        <div class="row">
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                <p>Cost Approval</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+
+@section scripts {
+
+}

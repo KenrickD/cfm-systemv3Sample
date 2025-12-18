@@ -1,0 +1,162 @@
+﻿﻿@{
+    ViewBag.Title = "Contacts";
+
+
+
+    ViewBag.pTitle = "Helpdesk";
+
+
+
+    ViewBag.cTitle = "Company Contacts";
+
+
+
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>@ViewBag.cTitle</h5>
+                <p>This table shows all work requests with their codes, titles, requestors, and related details.</p>
+
+                <div class="">
+                    <div class="grid gap-0 column-gap-2 d-flex flex-row" style="100%">
+                        <div class="input-group w-100" style="border-color: #DBE0E5;">
+                            <input placeholder="Search by entering keywords for Inventory ..."
+                                   type="text" class="form-control">
+                            <button type="button" class="btn btn-light" style="border-color: #DBE0E5;"
+                                    data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                                    data-bs-content="Search" data-bs-trigger="hover">
+                                <i class="ti ti-search"></i>
+                            </button>
+                            <button type="button" class="btn btn-light" style="border-color: #DBE0E5;"
+                                    data-bs-toggle="collapse" data-bs-target="#advancedSearch" aria-expanded="false"
+                                    aria-controls="advancedSearch" id="advancedSearchPopover">
+                                <i class="ti ti-list-search"></i>
+                            </button>
+                            <button type="button" class="btn btn-light d-flex flex-row align-items-center" style="border-color: #DBE0E5;"
+                                    data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                                    data-bs-content="Download for Updating in Exodus" data-bs-trigger="hover">
+                                <i class="ti ti-cloud-download"></i>
+                            </button>
+
+                            <a href="/helpdesk/inventory/add" class="btn btn-light d-flex flex-row align-items-center" style="border-color: #DBE0E5;"
+                               data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                               data-bs-content="Add New Inventory Transaction" data-bs-trigger="hover">
+                                <i class="ti ti-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="collapse" id="advancedSearch">
+                    <div class="card card-body shadow-none">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label text-primary fw-bold mb-3">Departments</label>
+                                        <div style="overflow: auto; max-height: 200px;">
+                                            @for (int i = 0; i < 10; i++)
+                                            {
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="checkbox" value="checkbox@i" id="checkbox@i">
+                                                    <label class="form-check-label text-sm" for="checkbox@i">
+                                                        Dept @i
+                                                    </label>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label text-primary fw-bold mb-3">Show Deleted Data</label>
+                                        <div style="overflow: auto; max-height: 200px;">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" value="checkbox1" id="checkbox1">
+                                                <label class="form-check-label text-sm" for="checkbox1">
+                                                    Show Deleted Data
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row p-4">
+                                <div class="ms-auto mx-2 d-flex align-items-end flex-row-reverse">
+                                    <button class="btn btn-dark rounded-3 ms-2">Apply</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table id="simpletable" class="table nowrap table-hover m-x-0">
+                        <thead>
+                            <tr>
+                                <th class="text-capitalize">Name</th>
+                                <th class="text-capitalize">Department</th>
+                                <th class="text-capitalize">Role/Title</th>
+                                <th class="text-capitalize">Phone</th>
+                                <th class="text-capitalize">Email</th>
+                                <th class="text-capitalize">Has an Account?</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <a href="/contacts/company/1">Aadi Riyadi</a>
+                                </td>
+                                <td>
+                                    Facilities Management
+                                </td>
+                                <td>
+                                    Facilities Coordinator
+                                </td>
+                                <td>
+                                    Mobile 081319170536
+                                </td>
+                                <td>
+                                    adi.riyadi@colliers.com
+                                </td>
+                                <td>
+                                    Yes
+                                </td>
+                                <td>
+                                    <div class="grid gap-0 column-gap-2 d-flex flex-row">
+                                        <a class="btn btn-light btn-sm" href="/contacts/company/edit/1" role="button" data-bs-container="body"
+                                           data-bs-toggle="popover" data-bs-placement="top"
+                                           data-bs-content="Edit this Contact" data-bs-trigger="hover">
+                                            <i class="ti ti-edit-circle"></i>
+                                        </a>
+                                        <a class="btn btn-light btn-sm" href="#" role="button" data-bs-container="body"
+                                           data-bs-toggle="popover" data-bs-placement="top"
+                                           data-bs-content="Delete this Contact" data-bs-trigger="hover">
+                                            <i class="ti ti-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+
+}

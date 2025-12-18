@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <partial name="~/Views/Shared/Global/TitleMeta.cshtml" />
+
+    @RenderSection("styles", required: false)
+
+    <partial name="~/Views/Shared/Global/HeadCSS.cshtml" />
+    <link rel="stylesheet" href="~/css/cfm-system.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" />
+</head>
+<body class="layout-creative" data-pc-preset="preset-1" data-pc-sidebar-theme="light" data-pc-sidebar-caption="true" data-pc-direction="ltr" data-pc-theme="dark">
+
+    <partial name="~/Views/Shared/LayoutVertical.cshtml" />
+    <div class="pc-container">
+        <div class="pc-content">
+
+            <partial name="~/Views/Shared/Global/Breadcrumb.cshtml" />
+
+            @RenderBody()
+        </div>
+    </div>
+
+    <partial name="~/Views/Shared/Global/Footer.cshtml" />
+
+    <partial name="~/Views/Shared/Global/VendorScripts.cshtml" />
+
+    <partial name="~/Views/Shared/Global/Customizer.cshtml" />
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

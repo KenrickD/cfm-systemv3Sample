@@ -1,0 +1,85 @@
+﻿@{
+    ViewBag.Title = "Wizard";
+    ViewBag.pTitle = "Preventive Maintenance";
+    ViewBag.cTitle = "Preventive Maintenance Setup - Wizard (Year-To-Year Migration) ";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+    <!-- data tables css -->
+    @* <link rel="stylesheet" href="~/assets/css/plugins/dataTables.bootstrap5.min.css"> *@
+}
+
+<div class="row">
+    <!-- [ sample-page ] start -->
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>@ViewBag.cTitle</h5>
+                <p>This table shows all work requests with their codes, titles, requestors, and related details.</p>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="unitPrice" class="form-label fw-semibold">Activity Setup Wizard</label>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <p>Choose a date, property group, buildings, and activities from the maintenance checklist to copy tasks and get started!</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-2 col-sm-12">
+                            <label class="form-label fw-semibold" for="inputEmail4">Pembanding Text Input</label>
+                            <input type="text" class="form-control form-control-sm">
+                        </div>
+
+                        <div class="mb-3 col-md-4">
+                            <label class="form-label fw-semibold" for="inputEmail4">Property Group</label>
+                            <select class="form-select form-select-sm" id="select-propertyGroup" data-placeholder="Floor">
+                                <option class="text-sm">Reactive</option>
+                                <option class="text-sm">Solution</option>
+                                <option class="text-sm">Conglomeration</option>
+                                <option class="text-sm">Algoritm</option>
+                                <option class="text-sm">Holistic</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3 col-md-4">
+                            <label class="form-label fw-semibold" for="inputEmail4">Property</label>
+                            <select class="form-select form-select-sm" id="select-property"
+                                    data-placeholder="Room/Area/Zone">
+                                <option class="text-sm">Reactive</option>
+                                <option class="text-sm">Solution</option>
+                                <option class="text-sm">Conglomeration</option>
+                                <option class="text-sm">Algoritm</option>
+                                <option class="text-sm">Holistic</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 row-gap-3">
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label class="form-label fw-semibold" for="name">Maintenance Activity Checklist </label>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- [ sample-page ] end -->
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#select-propertyGroup, #select-property').select2({
+                theme: "bootstrap-5",
+                containerCssClass: "select2--small",
+                dropdownCssClass: "select2--small",
+            });
+        });
+    </script>
+}

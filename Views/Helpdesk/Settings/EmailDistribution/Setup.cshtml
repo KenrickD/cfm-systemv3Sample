@@ -1,0 +1,330 @@
+﻿﻿@{
+    ViewBag.Title = "Setup Email Distribution";
+    ViewBag.pTitle = "Helpdesk";
+    ViewBag.cTitle = "Setup Email Distribution";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+
+<div class="row">
+    <!-- [ sample-page ] start -->
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <span class="d-flex justify-content-between">
+                    <h5>@ViewBag.Title</h5>
+                </span>
+                <span class="d-block m-t-5">apa ya descriptionnya</span>
+            </div>
+
+            <div class="card-body d-flex flex-column">
+                <div class="col-md-12 row-gap-3">
+
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label fw-semibold" for="importantChecklist">Subject</label>
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="optionSubject" id="option1" value="option1">
+                                    <label class="form-check-label" for="option1">Default</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="optionSubject" id="option2" value="option2">
+                                    <label class="form-check-label" for="option2">Custom</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <div>
+                                <div class="mb-3 col-md-6">
+                                    <label class="form-label fw-semibold" for="from">From</label>
+                                    <div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="optionFrom" id="option3" value="default">
+                                            <label class="form-check-label" for="option3">Default</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="optionFrom" id="option4" value="custom">
+                                            <label class="form-check-label" for="option4">Custom</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Text fields for "Custom" option -->
+                                <div class="mb-3 col-md-12 custom-fields" style="display: none;">
+                                    <label class="form-label fw-semibold" for="customField1">Custom Field 1</label>
+                                    <input type="text" class="form-control form-control-sm" id="customField1" name="customField1">
+                                </div>
+                                <div class="mb-3 col-md-12 custom-fields" style="display: none;">
+                                    <label class="form-label fw-semibold" for="customField2">Custom Field 2</label>
+                                    <input type="text" class="form-control form-control-sm" id="customField2" name="customField2">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <div class="mb-3 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h5>To</h5>
+                                </div>
+                                <div class="d-flex flex-row gap-2">
+                                    <button type="button" class="btn btn-light btn-sm dropdown-toggle text-sm" style="border-color: #DBE0E5;"
+                                            data-bs-toggle="dropdown" aria-expanded="false" id="downloadDropdownPopover">
+                                        <i class="ti ti-plus"></i>
+                                        Add email
+                                    </button>
+                                    <div class="dropdown-menu w-25">
+                                        <div class="row mx-1">
+                                            <div class="mb-3 col-md-12">
+                                                <label class="form-label fw-semibold" for="toName">Name <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control form-control-sm" id="toName" placeholder="Wynda">
+                                            </div>
+                                        </div>
+                                        <div class="row mx-1">
+                                            <div class="mb-3 col-md-12">
+                                                <label class="form-label fw-semibold" for="ccEmail">Email<span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control form-control-sm" id="toEmail" placeholder="Wynda@mail.com">
+                                            </div>
+                                        </div>
+
+                                        <div class="row mx-1">
+                                            <div class="m-x-2 mb-3 d-flex gap-2">
+                                                <button class="btn btn-dark rounded-3" id="saveToBtn">Save</button>
+                                                <button class="btn btn-light rounded-3">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="toEmails" class="table nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-capitalize" width="90%">Email</th>
+                                            <th class="text-capitalize" width="10%"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableToEmail">
+                                        <!-- Placeholder row for empty data -->
+                                        <tr class="no-data-row"><td colspan="2" class="text-center text-gray-300">No data to show</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="mb-3 col-md-6">
+                            <div class="mb-3 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h5>Cc</h5>
+                                </div>
+                                <div class="d-flex flex-row gap-2">
+                                    <button type="button" class="btn btn-light btn-sm dropdown-toggle text-sm" style="border-color: #DBE0E5;"
+                                            data-bs-toggle="dropdown" aria-expanded="false" id="downloadDropdownPopover">
+                                        <i class="ti ti-plus"></i>
+                                        Add email
+                                    </button>
+                                    <div class="dropdown-menu w-25">
+                                        <div class="row mx-1">
+                                            <div class="mb-3 col-md-12">
+                                                <label class="form-label fw-semibold" for="ccName">Name <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control form-control-sm" id="ccName" placeholder="Wynda">
+                                            </div>
+                                        </div>
+                                        <div class="row mx-1">
+                                            <div class="mb-3 col-md-12">
+                                                <label class="form-label fw-semibold" for="ccEmail">Email<span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control form-control-sm" id="ccEmail" placeholder="Wynda@mail.com">
+                                            </div>
+                                        </div>
+
+                                        <div class="row mx-1">
+                                            <div class="m-x-2 mb-3 d-flex gap-2">
+                                                <button class="btn btn-dark rounded-3" id="saveCcBtn">Save</button>
+                                                <button class="btn btn-light rounded-3">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table id="ccEmails" class="table nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-capitalize" width="90%">Email</th>
+                                            <th class="text-capitalize" width="10%"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableCcEmail">
+                                        <!-- Placeholder row for empty data -->
+                                        <tr class="no-data-row"><td colspan="2" class="text-center text-gray-500">No data to show</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="mb-3 col-md-6">
+                            <div class="mb-3 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h5>Bcc</h5>
+                                </div>
+                                <div class="d-flex flex-row gap-2">
+                                    <button type="button" class="btn btn-light btn-sm dropdown-toggle text-sm" style="border-color: #DBE0E5;"
+                                            data-bs-toggle="dropdown" aria-expanded="false" id="downloadDropdownPopover">
+                                        <i class="ti ti-plus"></i>
+                                        Add email
+                                    </button>
+                                    <div class="dropdown-menu w-25">
+                                        <div class="row mx-1">
+                                            <div class="mb-3 col-md-12">
+                                                <label class="form-label fw-semibold" for="bccName">Name <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control form-control-sm" id="bccName" placeholder="Wynda">
+                                            </div>
+                                        </div>
+                                        <div class="row mx-1">
+                                            <div class="mb-3 col-md-12">
+                                                <label class="form-label fw-semibold" for="bccEmail">Email<span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control form-control-sm" id="bccEmail" placeholder="Wynda@mail.com">
+                                            </div>
+                                        </div>
+
+                                        <div class="row mx-1">
+                                            <div class="m-x-2 mb-3 d-flex gap-2">
+                                                <button class="btn btn-dark rounded-3" id="saveBccBtn">Save</button>
+                                                <button class="btn btn-light rounded-3">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table id="bccEmails" class="table nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-capitalize" width="90%">Email</th>
+                                            <th class="text-capitalize" width="10%"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableBccEmail">
+                                        <!-- Placeholder row for empty data -->
+                                        <tr class="no-data-row"><td colspan="2" class="text-center text-gray-500">No data to show</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="m-x-2 mb-3 d-flex gap-2">
+                            <button class="btn btn-dark rounded-3" id="saveFormBtn">Save</button>
+                            <button class="btn btn-light rounded-3">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+@section scripts {
+    <script>
+        const toList = [], ccList = [], bccList = [];
+
+        function clearToFields() {
+            $('#toName').val('');
+            $('#toEmail').val('');
+        }
+
+        // Function to clear fields in the "Cc" section
+        function clearCcFields() {
+            $('#ccName').val('');
+            $('#ccEmail').val('');
+        }
+
+        // Function to clear fields in the "Bcc" section
+        function clearBccFields() {
+            $('#bccName').val('');
+            $('#bccEmail').val('');
+        }
+
+        function updatePlaceholder(list, selector) {
+            if (list.length === 0) {
+                $(selector).append('<tr class="no-data-row"><td colspan="2" class="text-center text-gray-500">No data to show</td></tr>');
+            } else {
+                $(selector + ' .no-data-row').remove();
+            }
+        }
+
+        function addEmail(list, selector, name, email) {
+            list.push({ name, email });
+            $(selector).append(`
+                                <tr>
+                                    <td><strong>${name}</strong> <span class="text-gray-500">${email}</span></td>
+                                    <td><a href="#" class="delete-link text-danger">Delete</a></td>
+                                </tr>
+                            `);
+            updatePlaceholder(list, selector);
+        }
+
+        function deleteEmail(list, selector, email) {
+            const index = list.findIndex(item => item.email === email);
+            if (index !== -1) list.splice(index, 1);
+            updatePlaceholder(list, selector);
+        }
+
+        $('#saveToBtn').on('click', function () {
+            addEmail(toList, '#tableToEmail', $('#toName').val(), $('#toEmail').val());
+            clearToFields();
+        });
+
+        $('#saveCcBtn').on('click', function () {
+            addEmail(ccList, '#tableCcEmail', $('#ccName').val(), $('#ccEmail').val());
+            clearCcFields();
+        });
+
+        $('#saveBccBtn').on('click', function () {
+            addEmail(bccList, '#tableBccEmail', $('#bccName').val(), $('#bccEmail').val());
+            clearBccFields();
+        });
+
+        $(document).on('click', '.delete-link', function (e) {
+            e.preventDefault();
+            const row = $(this).closest('tr');
+            const email = row.find('.text-gray-500').text().trim();
+            row.closest('tbody').attr('id') === 'tableToEmail' ? deleteEmail(toList, '#tableToEmail', email)
+                : row.closest('tbody').attr('id') === 'tableCcEmail' ? deleteEmail(ccList, '#tableCcEmail', email)
+                    : deleteEmail(bccList, '#tableBccEmail', email);
+            row.remove();
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('input[name="optionFrom"]').on('change', function () {
+                if ($('#option4').is(':checked')) {
+                    $('.custom-fields').show(); // Show fields if "Custom" is checked
+                } else {
+                    $('.custom-fields').hide(); // Hide fields if "Default" is checked
+                }
+            });
+        });
+    </script>
+}

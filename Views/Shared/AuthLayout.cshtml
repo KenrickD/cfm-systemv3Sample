@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <partial name="~/Views/Shared/Global/TitleMeta.cshtml" />
+
+    @RenderSection("styles", required: false)
+
+    <partial name="~/Views/Shared/Global/HeadCSS.cshtml" />
+</head>
+
+<body data-pc-preset="preset-1" data-pc-sidebar-theme="light" data-pc-sidebar-caption="true" data-pc-direction="ltr"
+      data-pc-theme="light">
+
+    <partial name="~/Views/Shared/Global/Loader.cshtml" />
+
+    <div class="auth-main v2">
+        <div class="bg-overlay bg-dark"></div>
+        <div class="auth-wrapper">
+            <div class="auth-sidecontent">
+
+                <div class="auth-sidefooter">
+                    <img src="~/assets/images/cfm-system-logo.png" class="w-25 mb-4 img-fluid" alt="images" />
+                    <hr class="mb-3 mt-4" />
+                    <div class="row">
+                        <div class="col my-1">
+                            <p class="m-0">
+                                Copyright &copy; 2024 <a href="https://colliers.id"
+                                                         target="_blank"> PT. Colliers International Indonesia</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            @RenderBody()
+
+
+            <partial name="~/Views/Shared/Global/VendorScripts.cshtml" />
+            @RenderSection("scripts", required: false)
+            <partial name="~/Views/Shared/Global/Customizer.cshtml" />
+        </div>
+    </div>
+</body>
+
+</html>

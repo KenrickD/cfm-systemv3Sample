@@ -1,0 +1,55 @@
+﻿﻿@{
+    ViewBag.pTitle = "Preventive Maintenance";
+    ViewBag.subTitle = "Settings";
+    ViewBag.subTitleLink = "/preventive-maintenance/settings";
+    ViewBag.subTitle2 = "Category";
+    ViewBag.subTitleLink2 = "/preventive-maintenance/settings/category";
+    ViewBag.Title = "Edit";
+
+    ViewBag.cTitle = "Edit Category";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+
+<div class="row">
+    <form>
+        <!-- [ sample-page ] start -->
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <span class="d-flex justify-content-between">
+                        <h5>@ViewBag.Title</h5>
+                    </span>
+                    <span class="d-block m-t-5">apa ya descriptionnya</span>
+                </div>
+
+                <div class="card-body d-flex">
+                    <div class="col-md-12 row-gap-3">
+
+                        <div class="row">
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="workCategoryName">Category Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-sm" id="workCategoryName" placeholder="Category" value="Access Control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="m-x-2 d-flexe">
+                                <button class="btn btn-dark rounded-3">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+
+@section scripts {
+
+}

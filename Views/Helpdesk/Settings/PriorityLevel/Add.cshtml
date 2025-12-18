@@ -1,0 +1,154 @@
+﻿﻿@{
+    ViewBag.Title = "Add New Priority Level";
+    ViewBag.pTitle = "Helpdesk";
+    ViewBag.cTitle = "Add New Priority Level";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+
+<div class="row">
+    <form>
+        <!-- [ sample-page ] start -->
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <span class="d-flex justify-content-between">
+                        <h5>@ViewBag.Title</h5>
+                    </span>
+                    <span class="d-block m-t-5">apa ya descriptionnya</span>
+                </div>
+
+                <div class="card-body d-flex justify-content-center align-items-center flex-column">
+                    <div class="col-md-12 row-gap-3">
+                        <div class="row">
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="form-label fw-semibold">Helpdesk Response Target</label>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-3">
+                                            <input type="number" class="form-control text-center form-control-sm" value="0" min="0" id="days">
+                                            <small class="d-block text-center">Days</small>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="number" class="form-control text-center form-control-sm" value="0" min="0" id="hours">
+                                            <small class="d-block text-center">Hours</small>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="number" class="form-control text-center form-control-sm" value="0" min="0" id="minutes">
+                                            <small class="d-block text-center">Minutes</small>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <span class="checkbox">
+                                                <input id="HelpdeskResponseTargetIsWithinOfficeHoursAdd" type="checkbox" class="checkbox" name="HelpdeskResponseTargetIsWithinOfficeHoursAdd">
+                                                <label for="HelpdeskResponseTargetIsWithinOfficeHoursAdd">Within Office Hours</label>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 col-md-12">
+                                        <select class="form-select form-select-sm" id="select-HelpdekResponseTarget">
+                                            <option value="After Request Date">After Request Date</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3 col-md-12">
+                                        <div class="checkbox mb-1">
+                                            <input id="HelpdeskResponseTargetIsWithinOfficeHoursAdd" type="checkbox" class="checkbox" name="HelpdeskResponseTargetIsWithinOfficeHoursAdd">
+                                            <label for="HelpdeskResponseTargetIsWithinOfficeHoursAdd">Required to Fill on Work Request Completion</label>
+                                        </div>
+
+                                        <div class="checkbox mb-1">
+                                            <input id="HelpdeskResponseTargetIsWithinOfficeHoursAdd" type="checkbox" class="checkbox" name="HelpdeskResponseTargetIsWithinOfficeHoursAdd">
+                                            <label for="HelpdeskResponseTargetIsWithinOfficeHoursAdd">Required to Fill on Work Request Completion</label>
+                                        </div>
+
+                                        <div class="checkbox mb-1">
+                                            <input id="HelpdeskResponseTargetIsWithinOfficeHoursAdd" type="checkbox" class="checkbox" name="HelpdeskResponseTargetIsWithinOfficeHoursAdd">
+                                            <label for="HelpdeskResponseTargetIsWithinOfficeHoursAdd">Required to Fill on Work Request Completion</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row">
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row">
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold" for="name">Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-sm" id="name" placeholder="e.g High, Medium, Low">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="m-x-2 d-flex flex-row-reverse">
+                                <button class="btn btn-dark rounded-3">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+
+@section scripts {
+    <script>
+        $('#select-HelpdekResponseTarget').select2({
+            // theme: 'bootstrap-5'
+        });
+
+    </script>
+}

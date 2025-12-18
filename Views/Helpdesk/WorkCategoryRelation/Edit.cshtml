@@ -1,0 +1,98 @@
+﻿﻿@{
+    ViewBag.Title = "Edit Work Category Relation";
+    ViewBag.pTitle = "Helpdesk";
+    ViewBag.cTitle = "Edit Work Category Relation";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+
+}
+
+<div class="row">
+    <form>
+        <!-- [ sample-page ] start -->
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <span class="d-flex justify-content-between">
+                        <h5>Work Category Relation Detail</h5>
+                    </span>
+                    <span class="d-block m-t-5">apa ya descriptionnya</span>
+                </div>
+
+                <div class="card-body d-flex justify-content-center align-items-center flex-column">
+                    <div class="col-md-6 row-gap-3">
+
+                        <div class="row">
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="workCategory">Work Category</label>
+                                <select class="form-select form-select-sm" id="select-workCategory" data-placeholder="Category">
+                                    <option class="text-sm">Reactive</option>
+                                    <option class="text-sm">Solution</option>
+                                    <option class="text-sm">Conglomeration</option>
+                                    <option class="text-sm">Algoritm</option>
+                                    <option class="text-sm">Holistic</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="priorityLevel">Priority Level</label>
+                                <select class="form-select form-select-sm" id="select-priorityLevel" data-placeholder="Priority Level">
+                                    <option class="text-sm">Reactive</option>
+                                    <option class="text-sm">Solution</option>
+                                    <option class="text-sm">Conglomeration</option>
+                                    <option class="text-sm">Algoritm</option>
+                                    <option class="text-sm">Holistic</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3 col-md-4">
+                                <label class="form-label fw-semibold" for="PIC">PIC</label>
+                                <select class="form-select form-select-sm" id="select-PIC"
+                                        data-placeholder="Person in Charge">
+                                    <option class="text-sm">Reactive</option>
+                                    <option class="text-sm">Solution</option>
+                                    <option class="text-sm">Conglomeration</option>
+                                    <option class="text-sm">Algoritm</option>
+                                    <option class="text-sm">Holistic</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" for="">Available Properties</label>
+                                <div class="w-100 border">
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" for="">Accessible by PIC</label>
+
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="m-x-2 d-flex flex-row-reverse">
+                                <button class="btn btn-dark rounded-3">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+
+@section scripts {
+    <script>
+        $('#select-workCategory, #select-priorityLevel, #select-PIC').select2({
+            theme: 'bootstrap-5'
+        });
+
+    </script>
+}

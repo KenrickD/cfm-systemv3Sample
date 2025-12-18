@@ -1,0 +1,18 @@
+[
+    {
+        "propertyGroupId": 0,
+        "propertyGroupName": "Branch Office"
+    },
+    {
+        "propertyGroupId": 1,
+        "propertyGroupName": "Bungalows"
+    },
+    {
+        "propertyGroupId": 2,
+        "propertyGroupName": "Head Office"
+    },
+    {
+        "propertyGroupId": 3,
+        "propertyGroupName": "Residential Blocks"
+    }
+]

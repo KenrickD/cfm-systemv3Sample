@@ -1,0 +1,759 @@
+﻿@{
+    ViewBag.pTitle = "Inspector";
+    ViewBag.subTitle = "Inspection Record Management";
+    ViewBag.subTitleLink = "/inspector/inspection-record";
+    ViewBag.Title = "Details";
+
+    ViewBag.cTitle = "Inspection Record Details";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+
+
+@section styles {
+    <style>
+        ::selection {
+            color: #fff;
+            background: #6990f2;
+        }
+
+        .wrapper {
+            background: #fff;
+            border-radius: 5px;
+        }
+
+        .wrapper header {
+            color: #6990f2;
+            font-size: 27px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .wrapper .form {
+            display: flex;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex: column;
+            border-radius: 12px;
+            border: 3px dashed #ebebeb;
+         }
+
+        .form :where(i, p) {
+            color: #6990f2;
+        }
+
+        .form i {
+            font-size: 50px;
+        }
+
+        .form p {
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        section .row {
+            margin-bottom: 10px;
+            background: #e9f0ff;
+            list-style: none;
+            padding: 15px 20px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        section .row i {
+            color: #6990f2;
+            font-size: 30px;
+        }
+
+        section .details span {
+            font-size: 14px;
+        }
+
+        .progress-area .row .content {
+            width: 100%;
+            margin-left: 15px;
+        }
+
+        .progress-area .details {
+            display: flex;
+            align-items: center;
+            margin-bottom: 7px;
+            justify-content: space-between;
+        }
+
+        .progress-area .content .progress-bar {
+            height: 6px;
+            width: 100%;
+            margin-bottom: 4px;
+            background: #fff;
+            border-radius: 30px;
+        }
+
+        .content .progress-bar .progress {
+            height: 100%;
+            width: 0%;
+            background: #6990f2;
+            border-radius: inherit;
+        }
+
+        .uploaded-area {
+            max-height: 232px;
+            overflow-y: scroll;
+        }
+
+            .uploaded-area.onprogress {
+                max-height: 150px;
+            }
+
+            .uploaded-area::-webkit-scrollbar {
+                width: 0px;
+            }
+
+            .uploaded-area .row .content {
+                display: flex;
+                align-items: center;
+            }
+
+            .uploaded-area .row .details {
+                display: flex;
+                margin-left: 15px;
+                flex-direction: column;
+            }
+
+                .uploaded-area .row .details .size {
+                    color: #404040;
+                    font-size: 11px;
+                }
+
+            .uploaded-area i.fa-check {
+                font-size: 16px;
+            }
+    </style>
+}
+
+<div class="row">
+    <form>
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5>@ViewBag.cTitle</h5>
+                            <span class="d-block m-t-5">Apa ya desc nya ....</span>
+                        </div>
+                        <div class="gap-3">
+                            <a href="/inspector/inspection-record/edit/1" class="btn btn-light btn-sm" style="border-color: #DBE0E5;"
+                               data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                               data-bs-content="Edit this Inspection Record" data-bs-trigger="hover">
+                                <i class="ti ti-edit-circle"></i>
+                                <span class="ml-1 text-sm">Edit</span>
+                            </a>
+                            <a href="/inspector/inspection-record/edit/1" class="btn btn-light btn-sm" style="border-color: #DBE0E5;"
+                               data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                               data-bs-content="Mark as Reviewed" data-bs-trigger="hover">
+                                <i class="ti ti-checks"></i>
+                                <span class="ml-1 text-sm">Mark as Reviewed</span>
+                            </a>
+
+                            <a href="/inspector/inspection-record/edit/1" class="btn btn-light btn-sm" style="border-color: #DBE0E5;"
+                               data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                               data-bs-content="Inspection Report" data-bs-trigger="hover">
+                                <i class="ti ti-printer"></i>
+                                <span class="ml-1 text-sm">Inspection Report</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold">Name</label>
+                                        <p>Access Control</p>
+                                    </div>
+
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold">Location</label>
+                                        <p>Central Petroleum Tower II (Jakarta, Indonesia)</p>
+                                    </div>
+
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold">Schedule Date </label>
+                                        <div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold">Status</label>
+                                        <div class="">
+                                            <span class="badge bg-success text-md fw-semibold">
+                                                Submitted
+                                            </span>
+                                            <div>On 03 Dec 2024 01:58 PM</div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold">Inspection Date</label>
+                                        <div class="d-flex flex-column">
+                                            <span>24 Oct 2024 10:43 AM</span>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold">Issued Date</label>
+                                        <div class="d-flex flex-column">
+                                            <span>20 Nov 2024 08:51 AM</span>
+                                            <i>by Teknisi 1 Barton</i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label fw-semibold">Person in Charge</label>
+                                        <div class="card mb-3 shadow-none">
+                                            <div class="card-body">
+                                                <h5 class="card-title">
+                                                    Arif Dharmawan (Facilities Management)
+                                                    <span data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                                                          data-bs-content="Form Holder" data-bs-trigger="hover">
+                                                        <i class="ti ti-file-text"></i>
+                                                    </span>
+                                                </h5>
+                                                <div class="d-flex flex-row gap-2">
+                                                    <button data-pc-animate="blur" id="workingHourModalTrigger" type="button" class="btn btn-light btn-sm" data-bs-toggle="modal"
+                                                            data-bs-target="#workingHourModal">
+                                                        <i class="ti ti-clock"></i>
+                                                        <span class="ml-1 text-sm">Working Hour</span>
+                                                    </button>
+                                                    <a href="#!" class="btn btn-light btn-sm">
+                                                        <i class="ti ti-file-phone"></i>
+                                                        <span class="ml-1 text-sm">Contact Info</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card mb-3 shadow-none">
+                                            <div class="card-body">
+                                                <h5 class="card-title">
+                                                    Adi Riyadi
+                                                </h5>
+                                                <div class="d-flex flex-row gap-2">
+                                                    <button data-pc-animate="blur" id="workingHourModalTrigger" type="button" class="btn btn-light btn-sm" data-bs-toggle="modal"
+                                                            data-bs-target="#workingHourModal">
+                                                        <i class="ti ti-clock"></i>
+                                                        <span class="ml-1 text-sm">Working Hour</span>
+                                                    </button>
+                                                    <a href="#!" class="btn btn-light btn-sm">
+                                                        <i class="ti ti-file-phone"></i>
+                                                        <span class="ml-1 text-sm">Contact Info</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="card mb-3 shadow-none">
+                                            <div class="card-body">
+                                                <h5 class="card-title">
+                                                    Fajri Oen
+                                                </h5>
+                                                <div class="d-flex flex-row gap-2">
+                                                    <button data-pc-animate="blur" id="workingHourModalTrigger" type="button" class="btn btn-light btn-sm" data-bs-toggle="modal"
+                                                            data-bs-target="#workingHourModal">
+                                                        <i class="ti ti-clock"></i>
+                                                        <span class="ml-1 text-sm">Working Hour</span>
+                                                    </button>
+                                                    <a href="#!" class="btn btn-light btn-sm">
+                                                        <i class="ti ti-file-phone"></i>
+                                                        <span class="ml-1 text-sm">Contact Info</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <button class="btn btn-dark rounded-3">
+                                        Re-Issues this form
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5>Inspection Record Result Summary</h5>
+                            <span class="d-block m-t-5">Apa ya desc nya ....</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 row-gap-3">
+                            <div class="accordion" id="accordionPanelsStayOpenExample">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="panelsStayOpen-headingOne">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+                                            1. All Electrical Riser
+                                        </button>
+                                    </h2>
+                                    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show" aria-labelledby="panelsStayOpen-headingOne">
+                                        <div class="accordion-body">
+                                            <div class="table-responsive">
+                                                <table id="simpletable" class="table nowrap">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="text-capitalize" width="5%">No</th>
+                                                            <th class="text-capitalize" width="20%">Question</th>
+                                                            <th class="text-capitalize" width="15%">Response</th>
+                                                            <th class="text-capitalize" width="15%">Description</th>
+                                                            <th class="text-capitalize" width="15%">Solution</th>
+                                                            <th class="text-capitalize" width="10%">Photos</th>
+                                                            <th class="text-capitalize" width="15%">Issued Work Request</th>
+                                                            <th class="text-capitalize" width="5%"></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>1</td>
+                                                            <td>Check loose wiring, burn marks and heated joints.</td>
+                                                            <td>
+                                                                <span class="badge bg-secondary text-md fw-semibold">
+                                                                    N/A
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                No Photo
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                <button data-pc-animate="blur" id="examineInspectionRecordModalTrigger" type="button" class="btn btn-light btn-sm" data-bs-toggle="modal"
+                                                                        data-bs-target="#examineInspectionRecordModal">
+                                                                    <i class="ti ti-eye"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>2</td>
+                                                            <td>Check all contacts. Clean if necessary.</td>
+                                                            <td>
+                                                                <span class="badge bg-danger text-md fw-semibold">
+                                                                    Not Good
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                No Photo
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                Edit
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>3</td>
+                                                            <td>Check all components (relays, contractors) (replace if necessary).</td>
+                                                            <td>
+                                                                <span class="badge bg-success text-md fw-semibold">
+                                                                    Good
+                                                                </span>
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                No Photo
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                Edit
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>4</td>
+                                                            <td>Check indication light. Replace all faulty bulbs.</td>
+                                                            <td>
+                                                                Ini contoh response pake text
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                No Photo
+                                                            </td>
+                                                            <td>
+                                                                -
+                                                            </td>
+                                                            <td>
+                                                                Edit
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+    <div class="modal fade modal-animate" id="workingHourModal" tabindex="-1"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header no-divider">
+                    <div class="d-flex flex-row align-items-center">
+                        @* <i class="ti ti-clock m-r-10" style="font-size: 20px"></i> *@
+                        <span class="text-lg fw-semibold">Inspection Record Examination </span>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table id="simpletable" class="table nowrap">
+                            <thead>
+                                <tr>
+                                    <th class="text-capitalize">No.</th>
+                                    <th class="text-capitalize">Check In</th>
+                                    <th class="text-capitalize">Check Out</th>
+                                    <th class="text-capitalize">Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1.</td>
+                                    <td>24 Oct 2024 10:52 AM</td>
+                                    <td>24 Oct 2024 10:55 AM</td>
+                                    <td>
+                                        <a href="#!" class="btn btn-light btn-sm">
+                                            <i class="ti ti-eye"></i>
+                                            <span class="ml-1 text-sm">View Details</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1.</td>
+                                    <td>24 Oct 2024 10:52 AM</td>
+                                    <td>24 Oct 2024 10:55 AM</td>
+                                    <td>
+                                        <a href="#!" class="btn btn-light btn-sm flex align-items-center">
+                                            <i class="ti ti-eye"></i>
+                                            <span class="ml-1 text-sm">View Details</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade modal-animate" id="examineInspectionRecordModal" tabindex="-1"
+         aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header no-divider">
+                    <div class="d-flex flex-row align-items-center">
+                        <i class="ti ti-clock m-r-10" style="font-size: 20px"></i>
+                        <span class="text-lg fw-semibold">Working Hour</span>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-semibold">Questions</label>
+                            <p>Access Control</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-semibold">Response <span class="text-danger">*</span></label>
+                            <select class="form-select form-select-sm">
+                                <option>N/A</option>
+                                <option>Good</option>
+                                <option>Not Good</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+                            <textarea type="text" class="form-control form-control-sm" rows="2" placeholder="Type here"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-semibold">Solution <span class="text-danger">*</span></label>
+                            <textarea type="text" class="form-control form-control-sm" rows="2" placeholder="Type here"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-semibold">Photos</label>
+                            <div class="grid row g-3" id="gallery-container">
+
+                                <div class="col-xl-4 col-md-4 col-sm-6">
+                                    <div class="wrapper card-gallery ratio ratio-1x1">
+                                        <input class="file-input" type="file" name="file" hidden>
+                                        <div action="#" class="form">
+                                            <i class="ti ti-camera-plus text-gray-400"></i>
+                                            <p class="text-center fw-semibold text-sm text-gray-400">Browse file to upload</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-semibold">Disapproval Note</label>
+                            <textarea type="text" class="form-control form-control-sm" rows="2" placeholder="Type here"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-semibold">Work Request</label>
+                            <div class="d-flex flex-row gap-2">
+                                <button data-pc-animate="blur" id="ModalTrigger" type="button" class="btn btn-light btn-sm" data-bs-toggle="modal"
+                                        data-bs-target="#Modal">
+                                    <i class="ti ti-plus"></i>
+                                    <span class="ml-1 text-sm">Add New Work Request</span>
+                                </button>
+                                <a href="#!" class="btn btn-light btn-sm">
+                                    <i class="ti ti-plus"></i>
+                                    <span class="ml-1 text-sm">Choose Existing Work Request</span>
+                                </a>
+                            </div>
+                            <div class="table-responsive mt-3">
+                                <table id="simpletable" class="table nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-capitalize">Work Title</th>
+                                            <th class="text-capitalize">Requested By</th>
+                                            <th class="text-capitalize">Location</th>
+                                            <th class="text-capitalize">Work Category</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="4">No Work Request </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer no-divider bg-gray-100">
+                    <div class="container-fluid">
+                        <div class="d-flex align-items-center justify-content-between gap-3">
+                            <button type="button" class="btn btn-outline-secondary rounded-3 w-100 d-flex justify-content-center align-items-center" data-bs-dismiss="modal">
+                                <i class="ti ti-x m-r-10"></i>
+                                Cancel
+                            </button>
+
+                            <button type="button" class="btn btn-dark rounded-3 w-100 d-flex justify-content-center align-items-center">
+                                <i class="ti ti-device-floppy m-r-10"></i>
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            var workingHourModal = $('#workingHourModal');
+
+            workingHourModal.on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget);
+                var recipient = button.data('pc-animate');
+                var modalTitle = workingHourModal.find('.modal-title');
+
+                modalTitle.text('Animate Modal: ' + recipient);
+                workingHourModal.addClass('anim-' + recipient);
+
+                if (recipient == 'let-me-in' || recipient == 'make-way' || recipient == 'slip-from-top') {
+                    $('body').addClass('anim-' + recipient);
+                }
+            });
+
+            workingHourModal.on('hidden.bs.modal', function () {
+                removeClassByPrefix(workingHourModal, 'anim-');
+                removeClassByPrefix($('body'), 'anim-');
+            });
+
+            function removeClassByPrefix(node, prefix) {
+                node.removeClass(function (index, className) {
+                    return (className.match(new RegExp('\\b' + prefix + '\\S+', 'g')) || []).join(' ');
+                });
+            }
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            var examineInspectionRecordModal = $('#examineInspectionRecordModal');
+
+            examineInspectionRecordModal.on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget);
+                var recipient = button.data('pc-animate');
+                var modalTitle = examineInspectionRecordModal.find('.modal-title');
+
+                modalTitle.text('Animate Modal: ' + recipient);
+                examineInspectionRecordModal.addClass('anim-' + recipient);
+
+                if (recipient == 'let-me-in' || recipient == 'make-way' || recipient == 'slip-from-top') {
+                    $('body').addClass('anim-' + recipient);
+                }
+            });
+
+            examineInspectionRecordModal.on('hidden.bs.modal', function () {
+                removeClassByPrefix(examineInspectionRecordModal, 'anim-');
+                removeClassByPrefix($('body'), 'anim-');
+            });
+
+            function removeClassByPrefix(node, prefix) {
+                node.removeClass(function (index, className) {
+                    return (className.match(new RegExp('\\b' + prefix + '\\S+', 'g')) || []).join(' ');
+                });
+            }
+        });
+    </script>
+
+    <script>
+        const form = $(".form");
+        const fileInput = $(".file-input");
+        const progressArea = $(".progress-area");
+        const uploadedArea = $(".uploaded-area");
+
+        // On form click, trigger the file input click
+        $(".form").click(function () {
+            $(".file-input").click();
+        });
+
+        // When a file is selected
+        fileInput.on("change", function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                let fileName = file.name;
+                if (fileName.length >= 12) {
+                    const splitName = fileName.split(".");
+                    fileName = splitName[0].substring(0, 13) + "... ." + splitName[1];
+                }
+
+                // Convert the file to base64
+                const reader = new FileReader();
+                reader.onloadend = function () {
+                    const fileData = reader.result.split(',')[1]; // Remove base64 prefix
+                    const data = {
+                        fileName: fileName,
+                        fileData: fileData
+                    };
+
+                    // Save the data to sessionStorage
+                    sessionStorage.setItem('uploadedFile', JSON.stringify(data));
+
+                    // Display the uploaded image
+                    displayImage(data);
+                };
+                reader.readAsDataURL(file); // Read the file as base64
+            }
+        });
+
+        // Function to display the uploaded image
+        function displayImage(data) {
+            const imageSrc = `data:image/jpeg;base64,${data.fileData}`;
+            const imageHTML = `
+                                                            <div class="col-xl-4 col-md-4 col-sm-6">
+                                                                <a class="card-gallery ratio ratio-1x1" data-fslightbox="gallery" href="${imageSrc}">
+                                                                    <img class="object-fit-cover border rounded" src="${imageSrc}" alt="Uploaded Image">
+                                                                    <div class="gallery-hover-data card-body justify-content-end">
+                                                                        <div class="p-2">
+                                                                            <p class="text-white mb-0 text-truncate w-100 text-sm">${data.fileName}</p>
+                                                                            <span class="text-white text-opacity-75 mb-0 text-sm text-truncate w-100">Uploaded</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </a>
+                                                            </div>
+                                                        `;
+
+            // Append the uploaded image to the gallery (adjust the selector as needed)
+            $("#gallery-container").prepend(imageHTML);
+        }
+
+        // Check if there's a previously uploaded image in sessionStorage and display it
+        $(document).ready(function () {
+            const uploadedFile = sessionStorage.getItem('uploadedFile');
+            if (uploadedFile) {
+                const fileData = JSON.parse(uploadedFile);
+                displayImage(fileData);
+            }
+        });
+    </script>
+
+}

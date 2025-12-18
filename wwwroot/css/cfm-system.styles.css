@@ -1,0 +1,34 @@
+﻿.pagination .page-item .page-link {
+    border-radius: 0.25rem; /* Adjust to match the rounded corners in the design */
+    padding: 0.5rem 0.75rem;
+    margin: 0 0.25rem;
+    color: #000;
+    border: none;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #F3F5F7;
+    color: #000;
+    border-color: #dee2e6;
+}
+
+.pagination .page-item .page-link:hover {
+/*    color: #0056b3;*/
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    pointer-events: none;
+    border: none;
+}
+
+.pagination .page-item .page-link {
+    border: 1px solid #dee2e6;
+    border: none;
+}
+
+.pagination .page-item .page-link[aria-label="Previous"],
+.pagination .page-item .page-link[aria-label="Next"] {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}

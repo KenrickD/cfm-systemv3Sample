@@ -1,0 +1,298 @@
+﻿@{
+    ViewBag.Title = "Inventory Management";
+    ViewBag.pTitle = "Helpdesk";
+    ViewBag.cTitle = "List of Inventory";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+    <style>
+        .rotate-90 {
+            transform: rotate(90deg);
+            transition: transform 0.3s ease;
+        }
+
+        .table-bordered {
+            border-radius: 15px
+        }
+    </style>
+}
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>@ViewBag.cTitle</h5>
+                <p>This table shows all Inventory transaction</p>
+                <div class="">
+                    <div class="grid gap-0 column-gap-2 d-flex flex-row" style="100%">
+                        <div class="input-group w-100" style="border-color: #DBE0E5;">
+                            <input placeholder="Search by entering keywords for Inventory ..."
+                                   type="text" class="form-control">
+                            <button type="button" class="btn btn-light" style="border-color: #DBE0E5;"
+                                    data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                                    data-bs-content="Search" data-bs-trigger="hover">
+                                <i class="ti ti-search"></i>
+                            </button>
+                            <button type="button" class="btn btn-light" style="border-color: #DBE0E5;"
+                                    data-bs-toggle="collapse" data-bs-target="#advancedSearch" aria-expanded="false"
+                                    aria-controls="advancedSearch" id="advancedSearchPopover">
+                                <i class="ti ti-list-search"></i>
+                            </button>
+                            <button type="button" class="btn btn-light dropdown-toggle" style="border-color: #DBE0E5;"
+                                    data-bs-toggle="dropdown" aria-expanded="false" id="downloadDropdownPopover">
+                                <i class="ti ti-cloud-download"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Download for Updating in Exodus</a></li>
+                            </ul>
+
+                            <a href="/helpdesk/inventory/add" class="btn btn-light d-flex flex-row align-items-center" style="border-color: #DBE0E5;"
+                               data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top"
+                               data-bs-content="Add New Inventory Transaction" data-bs-trigger="hover">
+                                <i class="ti ti-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="collapse" id="advancedSearch">
+                    <div class="card card-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-4">
+
+                                    <div class="mb-3">
+                                        <label class="form-label text-primary font-weight-bold"
+                                               for="propertyGroupSelect">Property Group</label>
+                                        <select class="form-select form-select-sm" id="propertyGroupSelect">
+                                            <option value="">All</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3" style="overflow: auto; max-height: 400px;">
+                                        <label class="form-label text-primary font-weight-bold">Location</label>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" value="" id="checkbox1">
+                                            <label class="form-check-label text-sm" for="checkbox1">
+                                                Central Petroleum Tower II
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" value="" id="checkbox2">
+                                            <label class="form-check-label text-sm" for="checkbox2">
+                                                Giant Fatmawati
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3" style="overflow: auto; max-height: 400px;">
+                                        <label class="form-label text-primary font-weight-bold">Status</label>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" value="" id="test">
+                                            <label class="form-check-label text-sm" for="checkbox1">
+                                                Test
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="simpletable" class="table nowrap table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="text-capitalize" width="10%">Transaction Date</th>
+                                <th class="text-capitalize" width="90%">Stock Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr role="button" data-bs-toggle="collapse" data-bs-target="#collapseVersion2" aria-expanded="false" aria-controls="collapseVersion2" id="clickToExpandPopover2">
+                                <td>
+                                    <div class="d-flex flex-row align-items-center gap-2">
+                                        <i class="ti ti-chevron-right text-primary text-lg chevron-icon"></i>
+                                        17 Sep 2024
+                                    </div>
+                                </td>
+                                <td>
+                                    Stock Return
+                                    <a href="#!">(WR-XXXXXXX)</a>
+
+                                </td>
+                            </tr>
+                            <tr id="collapseVersion2" class="collapse bg-body">
+                                <td colspan="6">
+                                    <p class="text-md font-semibold">
+                                        Stock Return &mdash; 17 Sep 2024
+                                    </p>
+                                    <table class="table nowrap">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-capitalize">No.</th>
+                                                <th class="text-capitalize">Material</th>
+                                                <th class="text-capitalize">Quantity</th>
+                                                <th class="text-capitalize">Description</th>
+                                                <th class="text-capitalize">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>
+                                                    <span>
+                                                        Cable Feeder 150mm
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span>-1 UNIT</span>
+                                                </td>
+                                                <td>
+                                                    <span>-</span>
+                                                </td>
+                                                <td>
+                                                    <div class="grid gap-0 column-gap-2 d-flex flex-row">
+                                                        <a class="btn btn-light btn-sm" href="/helpdesk/inventory/edit/1234567" role="button" data-bs-container="body"
+                                                           data-bs-toggle="popover" data-bs-placement="top"
+                                                           data-bs-content="Edit this Transaction" data-bs-trigger="hover">
+                                                            <i class="ti ti-edit-circle"></i>
+                                                        </a>
+                                                        <a class="btn btn-light btn-sm" href="#" role="button" data-bs-container="body"
+                                                           data-bs-toggle="popover" data-bs-placement="top"
+                                                           data-bs-content="Delete this Transaction" data-bs-trigger="hover">
+                                                            <i class="ti ti-trash"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr role="button" data-bs-toggle="collapse" data-bs-target="#collapseVersion3" aria-expanded="false" aria-controls="collapseVersion3" id="clickToExpandPopover3">
+                                <td>
+                                    <div class="d-flex flex-row align-items-center gap-2">
+                                        <i class="ti ti-chevron-right text-primary text-lg chevron-icon"></i>
+                                        16 Sep 2024
+                                    </div>
+                                </td>
+                                <td>Stock Return</td>
+                            </tr>
+                            <tr id="collapseVersion3" class="collapse bg-body">
+                                <td colspan="6">
+                                    <p class="text-md font-semibold">
+                                        Stock Return &mdash; 16 Sep 2024
+                                    </p>
+                                    <table class="table nowrap">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-capitalize">No.</th>
+                                                <th class="text-capitalize">Material</th>
+                                                <th class="text-capitalize">Quantity</th>
+                                                <th class="text-capitalize">Description</th>
+                                                <th class="text-capitalize">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>
+                                                    <span>
+                                                        Cable Feeder 150mm
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span>-1 UNIT</span>
+                                                </td>
+                                                <td>
+                                                    <span>-</span>
+                                                </td>
+                                                <td>
+                                                    <div class="grid gap-0 column-gap-2 d-flex flex-row">
+                                                        <a class="btn btn-light btn-sm" href="/helpdesk/inventory/edit/1234567" role="button" data-bs-container="body"
+                                                           data-bs-toggle="popover" data-bs-placement="top"
+                                                           data-bs-content="Edit this Transaction" data-bs-trigger="hover">
+                                                            <i class="ti ti-edit-circle"></i>
+                                                        </a>
+                                                        <a class="btn btn-light btn-sm" href="#" role="button" data-bs-container="body"
+                                                           data-bs-toggle="popover" data-bs-placement="top"
+                                                           data-bs-content="Delete this Transaction" data-bs-trigger="hover">
+                                                            <i class="ti ti-trash"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>
+                                                    <span>
+                                                        Sensor Temperature 025W29964-000 York
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <span>-1 SET</span>
+                                                </td>
+                                                <td>
+                                                    <span>-</span>
+                                                </td>
+                                                <td>
+                                                    <div class="grid gap-0 column-gap-2 d-flex flex-row">
+                                                        <a class="btn btn-light btn-sm" href="/helpdesk/inventory/edit/1234567" role="button" data-bs-container="body"
+                                                           data-bs-toggle="popover" data-bs-placement="top"
+                                                           data-bs-content="Edit this Transaction" data-bs-trigger="hover">
+                                                            <i class="ti ti-edit-circle"></i>
+                                                        </a>
+                                                        <a class="btn btn-light btn-sm" href="#" role="button" data-bs-container="body"
+                                                           data-bs-toggle="popover" data-bs-placement="top"
+                                                           data-bs-content="Delete this Transaction" data-bs-trigger="hover">
+                                                            <i class="ti ti-trash"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#clickToExpandPopover1, #clickToExpandPopover2, #clickToExpandPopover3').popover({
+                container: 'body',
+                placement: 'left',
+                content: 'Click to Expand',
+                trigger: 'hover'
+            });
+
+            $("[data-bs-toggle='collapse']").on("click", function () {
+                var target = $(this).data("bs-target");
+                var chevronIcon = $(this).find(".chevron-icon");
+
+                $(target).on('shown.bs.collapse', function () {
+                    chevronIcon.addClass("rotate-90");
+                });
+
+                $(target).on('hidden.bs.collapse', function () {
+                    chevronIcon.removeClass("rotate-90");
+                });
+
+                // Trigger the collapse manually to ensure the classes change
+                if ($(target).hasClass('show')) {
+                    $(target).collapse('hide');
+                    chevronIcon.removeClass("rotate-90");
+                } else {
+                    $(target).collapse('show');
+                    chevronIcon.addClass("rotate-90");
+                }
+            });
+        });
+    </script>
+}

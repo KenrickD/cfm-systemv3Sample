@@ -1,0 +1,32 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    @Html.Partial("~/Views/Shared/Global/TitleMeta.cshtml")
+
+    @RenderSection("styles", required: false)
+
+    @Html.Partial("~/Views/Shared/Global/HeadCSS.cshtml")
+</head>
+<body data-pc-preset="preset-1" data-pc-sidebar-theme="light" data-pc-sidebar-caption="true" data-pc-direction="ltr" data-pc-theme="light">
+
+    @Html.Partial("~/Views/Shared/LayoutTab.cshtml")
+
+    <div class="pc-container">
+        <div class="pc-content">
+
+            @Html.Partial("~/Views/Shared/Global/Breadcrumb.cshtml")
+
+            @RenderBody()
+        </div>
+    </div>
+
+    @Html.Partial("~/Views/Shared/Global/Footer.cshtml")
+
+    @Html.Partial("~/Views/Shared/Global/Customizer.cshtml")
+
+    @Html.Partial("~/Views/Shared/Global/VendorScripts.cshtml")
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

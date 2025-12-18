@@ -1,0 +1,61 @@
+﻿@{
+    ViewBag.Title = "Settings";
+    ViewBag.pTitle = "Inspector";
+    ViewBag.cTitle = "List of Settings";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section styles {
+    <!-- data tables css -->
+    @* <link rel="stylesheet" href="~/assets/css/plugins/dataTables.bootstrap5.min.css"> *@
+}
+
+<div class="row">
+    <!-- [ sample-page ] start -->
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>@ViewBag.cTitle</h5>
+                <p>This table shows all work requests with their codes, titles, requestors, and related details.</p>
+            </div>
+            <div class="card-body">
+
+                <div class="row">
+
+                    <a class="col-md-4 mb-4 text-dark" href="/inspector/settings/inspection-pic">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-list text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Inspection PIC List </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/inspector/settings/inspection-form-question-choice">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-checkbox text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Inspection Form Question Choice</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="col-md-4 mb-4 text-dark" href="/inspector/settings/inspector-group">
+                        <div class="d-flex align-items-center p-3 bg-light border rounded-4">
+                            <i class="ti ti-users text-xl p-3 bg-gray-300 rounded-3"></i>
+                            <div class="ms-3">
+                                <span class="fw-bold">Inspector Group</span>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- [ sample-page ] end -->
+</div>
+
+@section scripts {
+
+}
